@@ -23,7 +23,7 @@ WATCHES = (
 
 def sample(sources):
     with TemporaryDirectory(prefix="qlm-watch-") as directory:
-        command = ["changedetection.io", "-d", directory, "-h", "127.0.0.1", "-p", "18580", "-s", "-b"]
+        command = ["changedetection.io", "-d", directory, "-h", "127.0.0.1", "-p", "18580", "-b"]
         for source_id in WATCHES:
             command.extend(("-u", sources[source_id]["url"]))
         subprocess.run(command, check=True, timeout=140)
