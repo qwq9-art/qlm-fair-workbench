@@ -6,6 +6,12 @@
 
 [在线工作台](https://qwq9-art.github.io/qlm-fair-workbench/) 的「报名结果」列支持手动选择未报名、已报名或报名成功。结果保存在当前浏览器，并随网页导出的 JSON 一起导出。
 
+同事可以导入这份 JSON 更新匹配届次的报名结果。导入和导出由浏览器处理，团队实时同步需要另行接入有权限控制的后台。
+
+时间安排使用 FullCalendar 6.1.22。来源库使用 Lensmor 的公开数据作为待核实线索。两个项目的 MIT 许可证均随第三方文件保留。[FullCalendar](https://github.com/fullcalendar/fullcalendar) · [Lensmor](https://github.com/LensmorOfficial/trade-show-calendar)
+
+GitHub Actions 使用 changedetection.io 0.71.1 核对六个公开官网页面。任务配置于每天北京时间 09:17 运行，结果显示在来源库「官网变更监测」。首次成功时建立基线。检测到文字变更后保留原始来源链接，供经办人回到官网核对具体改动。[changedetection.io](https://github.com/dgtlmoon/changedetection.io)
+
 在项目目录运行 `python .\fair_platform.py`，再打开 [本地工作台](http://127.0.0.1:8765/)。网页可以搜索和筛选展会、查看时间安排、打开逐项依据和导出 JSON。启动后先展示核对快照。点击「联网刷新」会用原采集器核对配置中的 12 个来源，联网读取 PDF 仍需 pypdf。
 
 运行 `python .\fair_platform.py --export .\展会工作台.html` 可生成离线工作台，再用浏览器打开《展会工作台.html》。

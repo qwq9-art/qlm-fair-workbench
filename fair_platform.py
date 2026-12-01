@@ -11,6 +11,7 @@ from fair_agent import CHINA_TIME, ROOT, build_report, write_report
 
 
 WEB = ROOT / "platform"
+VENDOR = WEB / "vendor"
 
 
 def load_json(path):
@@ -25,14 +26,17 @@ def make_page(data, server_enabled):
     template = (WEB / "index.html").read_text(encoding="utf-8")
     style = (WEB / "style.css").read_text(encoding="utf-8")
     script = (WEB / "dashboard.js").read_text(encoding="utf-8")
+    calendar = (VENDOR / "fullcalendar-6.1.22.js").read_text(encoding="utf-8")
     return (template.replace("/* DASHBOARD_STYLE */", style)
             .replace("/* DASHBOARD_SCRIPT */", script)
-            .replace("{}<!-- DASHBOARD_DATA -->", encode({**data, "serverEnabled": server_enabled})))
+            .replace("{}<!-- DASHBOARD_DATA -->", encode({**data, "serverEnabled": server_enabled}))
+            .replace("/* FULLCALENDAR */", calendar))
 
 
 class Dashboard:
     def __init__(self):
         self.catalog = load_json(WEB / "source-library.json")
+        self.catalog["lensmor"] = load_json(VENDOR / "lensmor-trade-shows.json")
         self.lock = Lock()
         self.cache = self.collect(online=False)
 
@@ -63,7 +67,9 @@ class DashboardHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'")
+        self.send_header("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; "
+                         "script-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com"
+                         "; frame-ancestors 'none'; base-uri 'none'")
         self.end_headers()
         self.wfile.write(body)
 

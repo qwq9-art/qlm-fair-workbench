@@ -69,6 +69,15 @@
               </div>
               <p class="empty" id="empty-fairs" hidden>没有符合条件的展会。</p>
               <p class="application-note" id="application-note" role="status">报名结果由人工填写，保存在当前浏览器。</p>
+              <details class="team-controls">
+                <summary>导入同事的报名结果</summary>
+                <p>请同事点击「导出数据」，把 JSON 文件发给你。导入后会更新文件中匹配的场次。</p>
+                <form id="application-import">
+                  <input id="application-file" type="file" accept=".json,application/json" aria-label="报名结果 JSON 文件" required>
+                  <button class="button secondary" type="submit">导入报名结果</button>
+                </form>
+                <p id="import-status" role="status"></p>
+              </details>
             </section>
             <section class="panel deadlines-panel">
               <div class="panel-heading"><h2>接下来的截止日期</h2></div>
@@ -78,9 +87,10 @@
         </section>
         <section class="panel schedule-panel" id="calendar" aria-label="时间安排" hidden>
           <div class="panel-heading">
-            <div><h2>展期与截止日期</h2><p>按日期排列，点击查看对应资料及依据。</p></div>
+            <div><h2>展期与截止日期</h2><p>点击日期条目查看资料和依据。</p></div>
             <select id="schedule-kind" aria-label="时间类型"><option value="">全部日期</option><option value="截止">只看截止日期</option><option value="展期">只看展期</option></select>
           </div>
+          <div id="fair-calendar" aria-label="展会月历"></div>
           <div id="schedule-list"></div>
         </section>
         <section id="library" aria-label="来源库" hidden>
@@ -91,6 +101,18 @@
           <section class="panel">
             <div class="panel-heading"><div><h2>公司常用网站</h2><p id="source-count"></p></div></div>
             <div class="source-groups" id="source-groups"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading">
+              <div><h2>Lensmor 展会线索</h2><p>优先显示建筑、工业类的近期线索，展期和报名要求需要回主办方核对。</p></div>
+              <label><input id="lensmor-all" type="checkbox"> 显示其他行业</label>
+            </div>
+            <div class="candidate-grid" id="lensmor-list"></div>
+            <p class="source-credit"><a href="https://github.com/LensmorOfficial/trade-show-calendar" target="_blank" rel="noopener noreferrer">Lensmor 数据来源及 MIT 许可证</a></p>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><div><h2>官网变更监测</h2><p id="monitor-status" role="status">正在获取监测结果。</p></div></div>
+            <ul class="monitor-list" id="monitor-list"></ul>
           </section>
           <section class="panel">
             <div class="panel-heading"><div><h2>采集依据</h2><p>展期看官网，报名及材料看当届申请表和官方须知。</p></div></div>
@@ -107,6 +129,7 @@
     <div id="detail-body"></div>
   </dialog>
   <script id="initial-data" type="application/json">{}<!-- DASHBOARD_DATA --></script>
+  <script>/* FULLCALENDAR */</script>
   <script>/* DASHBOARD_SCRIPT */</script>
 </body>
 </html>

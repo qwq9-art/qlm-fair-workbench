@@ -7,6 +7,8 @@ const registrationLabels = {open: "未到截止日", closed: "已过截止日", 
 const applicationLabels = {unregistered: "未报名", submitted: "已报名", accepted: "报名成功"};
 const applicationKeyPrefix = "qlm-fair-workbench:application:";
 const applicationNote = "报名结果由人工填写，保存在当前浏览器。";
+let calendar;
+let monitorLoaded = false;
 
 if (!data.serverEnabled) {
   const todayChina = new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
@@ -202,7 +204,84 @@ function renderSummary() {
 
 function renderSchedule() {
   const filter = byId("schedule-kind").value;
-  byId("schedule-list").replaceChildren(timeline(dates().filter((item) => !filter || item.fact.kind === filter), false));
+  const schedule = dates().filter((item) => !filter || item.fact.kind === filter);
+  byId("schedule-list").replaceChildren(timeline(schedule, false));
+  if (byId("calendar").hidden || !window.FullCalendar) return;
+  if (!calendar) {
+    calendar = new FullCalendar.Calendar(byId("fair-calendar"), {
+      initialView: "dayGridMonth",
+      initialDate: schedule.find((item) => item.date >= data.report.date)?.date || data.report.date,
+      firstDay: 1,
+      locale: {code: "zh-cn", buttonText: {today: "今天"}, moreLinkText: "更多"},
+      headerToolbar: {left: "prev,next today", center: "title", right: ""},
+      height: "auto",
+      dayMaxEvents: 3,
+      eventClick: ({event}) => openDetail(event.extendedProps.fair),
+    });
+    calendar.render();
+  }
+  calendar.batchRendering(() => {
+    for (const source of calendar.getEventSources()) source.remove();
+    calendar.addEventSource(schedule.map(({fair, fact, date}) => ({
+      title: fact.kind === "展期" ? fair.name : fact.label + " · " + fair.name,
+      start: date,
+      end: fact.kind === "展期"
+        ? new Date(Date.parse(fact.value[1]) + 86400000).toISOString().slice(0, 10)
+        : undefined,
+      allDay: true,
+      color: fact.kind === "展期" ? "#3656b9" : "#9a5b14",
+      extendedProps: {fair},
+    })));
+  });
+  calendar.updateSize();
+}
+
+function renderLensmor() {
+  const showAll = byId("lensmor-all").checked;
+  const relevant = new Set(["Construction & Building Materials", "Manufacturing & Industrial"]);
+  const entries = data.catalog.lensmor.filter((event) => event.end_date >= data.report.date &&
+    (showAll || relevant.has(event.industry)));
+  entries.sort((a, b) => a.start_date.localeCompare(b.start_date));
+  const cards = entries.map((event) => {
+    const card = element("article", null, "candidate");
+    const links = element("div", null, "candidate-links");
+    links.append(link("主办方网站", event.website));
+    card.append(
+      element("h3", event.name),
+      element("p", event.start_date + " 至 " + event.end_date, "candidate-date"),
+      element("p", event.city + " · " + event.country),
+      links,
+    );
+    return card;
+  });
+  byId("lensmor-list").replaceChildren(...(cards.length ? cards : [element("p", "目前没有符合条件的近期线索。", "empty")]));
+}
+
+async function loadMonitor() {
+  if (monitorLoaded) return;
+  monitorLoaded = true;
+  const status = byId("monitor-status");
+  try {
+    const response = await fetch("https://raw.githubusercontent.com/qwq9-art/qlm-fair-workbench/monitor-data/status.json",
+      {signal: AbortSignal.timeout(8000), cache: "no-store"});
+    if (!response.ok) throw new Error("No monitor data");
+    const {checked_at: checkedAt, sources} = await response.json();
+    status.textContent = "最近一次运行 " + new Date(checkedAt).toLocaleString("zh-CN", {timeZone: "Asia/Shanghai"}) + "（北京时间）。";
+    const labels = {baseline: "已建立基线", unchanged: "未发现变更", changed: "发现变更", unavailable: "本次未能核对"};
+    byId("monitor-list").replaceChildren(...sources.map((source) => {
+      const row = element("li");
+      const tag = element("span", labels[source.status], "pill " + (source.status === "changed" ? "unknown" : ""));
+      row.append(link(source.name, source.url), tag);
+      if (source.changed_at) {
+        row.append(element("small", " 最近发现变更 " +
+          new Date(source.changed_at).toLocaleDateString("zh-CN", {timeZone: "Asia/Shanghai"})));
+      }
+      return row;
+    }));
+  } catch {
+    status.textContent = "暂无可显示的监测结果。";
+    monitorLoaded = false;
+  }
 }
 
 function renderSources() {
@@ -250,6 +329,7 @@ function renderSources() {
     methods.append(item);
   }
   byId("methods").replaceChildren(methods);
+  renderLensmor();
 }
 
 function render() {
@@ -278,6 +358,8 @@ function showView(view) {
   byId("view-title").textContent = titles[view];
   byId("view-title").focus();
   window.scrollTo({top: 0});
+  if (view === "calendar") renderSchedule();
+  if (view === "library") loadMonitor();
 }
 
 function notify(message) {
@@ -292,6 +374,7 @@ byId("search").addEventListener("input", renderFairs);
 byId("region").addEventListener("change", renderFairs);
 byId("registration").addEventListener("change", renderFairs);
 byId("schedule-kind").addEventListener("change", renderSchedule);
+byId("lensmor-all").addEventListener("change", renderLensmor);
 window.addEventListener("storage", (event) => {
   if (event.key === null || event.key.startsWith(applicationKeyPrefix)) renderFairs();
 });
@@ -311,6 +394,38 @@ byId("export-button").addEventListener("click", () => {
   download.click();
   download.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+byId("application-import").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const fileInput = byId("application-file");
+  const status = byId("import-status");
+  const file = fileInput.files[0];
+  if (!file || file.size > 2 * 1024 * 1024) {
+    status.textContent = "请选择小于 2 MB 的工作台 JSON 文件。";
+    return;
+  }
+  const results = new Map(Object.entries(applicationLabels).map(([value, label]) => [label, value]));
+  const fairs = new Map(data.report.fairs.map((fair) => [fair.id || fair.name, fair]));
+  try {
+    const report = JSON.parse(await file.text());
+    if (!Array.isArray(report.fairs)) throw new Error("Invalid report");
+    const updates = new Map();
+    for (const row of report.fairs) {
+      if (!row || !fairs.has(row.id || row.name) || !results.has(row.application_result)) continue;
+      const key = applicationKey(fairs.get(row.id || row.name));
+      updates.set(key, results.get(row.application_result));
+    }
+    if (!updates.size) {
+      status.textContent = "文件中没有匹配的展会报名结果。";
+      return;
+    }
+    for (const [key, value] of updates) localStorage.setItem(key, value);
+    renderFairs();
+    status.textContent = "已更新 " + updates.size + " 场展会的报名结果。";
+    fileInput.value = "";
+  } catch {
+    status.textContent = "无法导入报名结果，请检查文件和浏览器存储设置。";
+  }
 });
 byId("refresh-button").hidden = !data.serverEnabled;
 if (!data.serverEnabled) byId("workspace-mode").textContent = "资料快照";
