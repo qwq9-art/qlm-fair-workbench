@@ -111,6 +111,7 @@ td small { display: block; color: var(--muted); font-size: .82rem; }
 .source-credit { padding: 0 18px 16px; font-size: 14px; }
 .monitor-list { margin: 0; padding: 0 18px 18px; list-style: none; }
 .monitor-list li { display: flex; flex-wrap: wrap; gap: 6px 9px; padding: 8px 0; align-items: baseline; border-top: 1px solid var(--line); font-size: 14px; }
+.monitor-alert { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 9px 16px; margin-bottom: 17px; border: 1px solid #eed69a; border-radius: 9px; background: #fff8e8; color: #634914; font-size: 14px; }
 .timeline { padding: 0 18px; }
 .timeline-item { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; padding: 12px 0; align-items: start; border-top: 1px solid var(--line); }
 .timeline-item:last-child { padding-bottom: 15px; }
@@ -226,6 +227,10 @@ dialog::backdrop { background: #101b38a0; }
             <div class="hero-art" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
           </div>
           <div id="metrics" class="metrics"></div>
+          <div class="monitor-alert" id="monitor-alert" hidden>
+            <p id="monitor-alert-text"></p>
+            <button class="text-button" data-view="library" type="button">查看监测结果</button>
+          </div>
           <div class="dashboard-grid">
             <section class="panel fair-panel">
               <div class="panel-heading">
@@ -252,7 +257,7 @@ dialog::backdrop { background: #101b38a0; }
               <p class="application-note" id="application-note" role="status">报名结果由人工填写，保存在当前浏览器。</p>
               <details class="team-controls">
                 <summary>导入同事的报名结果</summary>
-                <p>请同事点击「导出数据」，把 JSON 文件发给你。导入后会更新文件中匹配的场次。</p>
+                <p>请同事点击「导出数据」，把 JSON 文件发给你。导入后会更新文件中已填写且能匹配的场次。</p>
                 <form id="application-import">
                   <input id="application-file" type="file" accept=".json,application/json" aria-label="报名结果 JSON 文件" required>
                   <button class="button secondary" type="submit">导入报名结果</button>
@@ -375,14 +380,18 @@ function applicationKey(fair) {
   return applicationKeyPrefix + (fair.id || fair.name);
 }
 
-function applicationResult(fair) {
+function storedApplicationResult(fair) {
   try {
     const stored = localStorage.getItem(applicationKey(fair));
     if (Object.hasOwn(applicationLabels, stored)) return stored;
   } catch {
     // Browser privacy settings may disable local storage.
   }
-  return "unregistered";
+  return null;
+}
+
+function applicationResult(fair) {
+  return storedApplicationResult(fair) || "unregistered";
 }
 
 function applicationSelect(fair) {
@@ -585,6 +594,10 @@ async function loadMonitor() {
     if (!response.ok) throw new Error("No monitor data");
     const {checked_at: checkedAt, sources} = await response.json();
     status.textContent = "最近一次运行 " + new Date(checkedAt).toLocaleString("zh-CN", {timeZone: "Asia/Shanghai"}) + "（北京时间）。";
+    const cutoff = Date.now() - 7 * 86400000;
+    const changedCount = sources.filter((source) => Date.parse(source.changed_at) >= cutoff).length;
+    byId("monitor-alert-text").textContent = "近 7 天有 " + changedCount + " 个官网页面出现变更。";
+    byId("monitor-alert").hidden = changedCount === 0;
     const labels = {baseline: "已建立基线", unchanged: "未发现变更", changed: "发现变更", unavailable: "本次未能核对"};
     byId("monitor-list").replaceChildren(...sources.map((source) => {
       const row = element("li");
@@ -699,10 +712,14 @@ window.addEventListener("storage", (event) => {
 byId("export-button").addEventListener("click", () => {
   const report = {
     ...data.report,
-    fairs: data.report.fairs.map((fair) => ({
-      ...fair,
-      application_result: applicationLabels[applicationResult(fair)],
-    })),
+    fairs: data.report.fairs.map((fair) => {
+      const savedResult = storedApplicationResult(fair);
+      return {
+        ...fair,
+        application_result: applicationLabels[savedResult || "unregistered"],
+        application_result_recorded: savedResult !== null,
+      };
+    }),
   };
   const url = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], {type: "application/json"}));
   const download = element("a");
@@ -730,6 +747,8 @@ byId("application-import").addEventListener("submit", async (event) => {
     const updates = new Map();
     for (const row of report.fairs) {
       if (!row || !fairs.has(row.id || row.name) || !results.has(row.application_result)) continue;
+      if (row.application_result_recorded === false) continue;
+      if (row.application_result_recorded !== true && row.application_result === applicationLabels.unregistered) continue;
       const key = applicationKey(fairs.get(row.id || row.name));
       updates.set(key, results.get(row.application_result));
     }
@@ -768,6 +787,7 @@ byId("refresh-button").addEventListener("click", async () => {
   }
 });
 render();
+loadMonitor();
 </script>
 </body>
 </html>
