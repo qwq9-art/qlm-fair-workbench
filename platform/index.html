@@ -45,6 +45,10 @@
             <div class="hero-art" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
           </div>
           <div id="metrics" class="metrics"></div>
+          <div class="monitor-alert" id="monitor-alert" hidden>
+            <p id="monitor-alert-text"></p>
+            <button class="text-button" data-view="library" type="button">查看监测结果</button>
+          </div>
           <div class="dashboard-grid">
             <section class="panel fair-panel">
               <div class="panel-heading">
@@ -71,7 +75,7 @@
               <p class="application-note" id="application-note" role="status">报名结果由人工填写，保存在当前浏览器。</p>
               <details class="team-controls">
                 <summary>导入同事的报名结果</summary>
-                <p>请同事点击「导出数据」，把 JSON 文件发给你。导入后会更新文件中匹配的场次。</p>
+                <p>请同事点击「导出数据」，把 JSON 文件发给你。导入后会更新文件中已填写且能匹配的场次。</p>
                 <form id="application-import">
                   <input id="application-file" type="file" accept=".json,application/json" aria-label="报名结果 JSON 文件" required>
                   <button class="button secondary" type="submit">导入报名结果</button>

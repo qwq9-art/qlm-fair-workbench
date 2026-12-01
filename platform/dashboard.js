@@ -57,14 +57,18 @@ function applicationKey(fair) {
   return applicationKeyPrefix + (fair.id || fair.name);
 }
 
-function applicationResult(fair) {
+function storedApplicationResult(fair) {
   try {
     const stored = localStorage.getItem(applicationKey(fair));
     if (Object.hasOwn(applicationLabels, stored)) return stored;
   } catch {
     // Browser privacy settings may disable local storage.
   }
-  return "unregistered";
+  return null;
+}
+
+function applicationResult(fair) {
+  return storedApplicationResult(fair) || "unregistered";
 }
 
 function applicationSelect(fair) {
@@ -267,6 +271,10 @@ async function loadMonitor() {
     if (!response.ok) throw new Error("No monitor data");
     const {checked_at: checkedAt, sources} = await response.json();
     status.textContent = "最近一次运行 " + new Date(checkedAt).toLocaleString("zh-CN", {timeZone: "Asia/Shanghai"}) + "（北京时间）。";
+    const cutoff = Date.now() - 7 * 86400000;
+    const changedCount = sources.filter((source) => Date.parse(source.changed_at) >= cutoff).length;
+    byId("monitor-alert-text").textContent = "近 7 天有 " + changedCount + " 个官网页面出现变更。";
+    byId("monitor-alert").hidden = changedCount === 0;
     const labels = {baseline: "已建立基线", unchanged: "未发现变更", changed: "发现变更", unavailable: "本次未能核对"};
     byId("monitor-list").replaceChildren(...sources.map((source) => {
       const row = element("li");
@@ -381,10 +389,14 @@ window.addEventListener("storage", (event) => {
 byId("export-button").addEventListener("click", () => {
   const report = {
     ...data.report,
-    fairs: data.report.fairs.map((fair) => ({
-      ...fair,
-      application_result: applicationLabels[applicationResult(fair)],
-    })),
+    fairs: data.report.fairs.map((fair) => {
+      const savedResult = storedApplicationResult(fair);
+      return {
+        ...fair,
+        application_result: applicationLabels[savedResult || "unregistered"],
+        application_result_recorded: savedResult !== null,
+      };
+    }),
   };
   const url = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], {type: "application/json"}));
   const download = element("a");
@@ -412,6 +424,8 @@ byId("application-import").addEventListener("submit", async (event) => {
     const updates = new Map();
     for (const row of report.fairs) {
       if (!row || !fairs.has(row.id || row.name) || !results.has(row.application_result)) continue;
+      if (row.application_result_recorded === false) continue;
+      if (row.application_result_recorded !== true && row.application_result === applicationLabels.unregistered) continue;
       const key = applicationKey(fairs.get(row.id || row.name));
       updates.set(key, results.get(row.application_result));
     }
@@ -450,3 +464,4 @@ byId("refresh-button").addEventListener("click", async () => {
   }
 });
 render();
+loadMonitor();
