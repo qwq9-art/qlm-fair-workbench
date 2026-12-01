@@ -27,8 +27,11 @@ def sample(sources):
         for source_id in WATCHES:
             command.extend(("-u", sources[source_id]["url"]))
         subprocess.run(command, check=True, timeout=140)
-        datastore = json.loads((Path(directory) / "changedetection.json").read_text(encoding="utf-8"))
-    return {watch["url"]: watch for watch in datastore["watching"].values()}
+        watches = [json.loads(path.read_text(encoding="utf-8"))
+                   for path in Path(directory).glob("*/watch.json")]
+    if not watches:
+        raise RuntimeError("changedetection.io did not persist any watches")
+    return {watch["url"]: watch for watch in watches}
 
 
 def summarize(sources, watches, previous, timestamp):
