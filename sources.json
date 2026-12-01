@@ -1,0 +1,259 @@
+{
+  "snapshot_date": "2026-12-01",
+  "scope": "首批覆盖广州、香港及法兰克福。按照强流明公开产品资料中的智慧灯管、停车场节能照明、商业及工业照明筛选，具体参展产品和申报资质由公司确认。",
+  "method": [
+    "遴选展会时参考强流明的[公开产品资料](https://www.qlm-smart.com/uploads/files/20240129/15159134c6178d978b4d2b06858dfe9f.pdf#page=4)和[智慧灯管说明书](https://www.qlm-smart.com/uploads/files/20240131/2ba193c46306dd8b963bbb8e8c1c0ffd.pdf#page=1)，优先覆盖照明专业展及有照明展区的出口展。",
+    "展期取本届官网的实体展日期或商务主管部门的分期公告。报名期限取参展商申请页或所属交易团通知。展品与资料要求取当届申请表、参展商手册或属地通知附件。",
+    "按展会、年份或届次和展商身份核对，将展期、展位报名、付款节点、布展和加分材料分别记录。来源链接附具体章节或页码。涉及不同展位类型或申请条件时逐条标注。",
+    "联网采集通过逐页规则检查年份、标题和关键字段。找不到匹配证据或来源暂时打不开时，报告标记复核状态，有已核对结果的字段附快照。第三方展会平台适合作为发现线索，报名规则须追回当届主办方文件。",
+    "同一来源出现多个不同日期时标记待复核，不自动挑选。不同来源各自保留，遇到不同口径时展会条目附复核说明。"
+  ],
+  "sources": {
+    "gile": {
+      "issuer": "光亚展官网",
+      "url": "https://gile.gymf.com.cn/overview/about",
+      "edition": "第三十二届广州国际照明展览会|2027\\s*年\\s*6\\s*月\\s*9"
+    },
+    "gile-apply": {
+      "issuer": "光亚展线上展览平台",
+      "url": "https://wap.alighting.cn/zhanlan/apply.html",
+      "edition": "2027\\s*年"
+    },
+    "gile-form": {
+      "issuer": "法兰克福展览 · 2027 参展申请表",
+      "url": "https://guangzhou-international-lighting-exhibition.hk.messefrankfurt.com/content/dam/messefrankfurt-redaktion/guangzhouinternationallightingexhibition/gile27/2027GILE%E7%94%B3%E8%AF%B7%E8%A1%A8_CN_2027_1105.pdf",
+      "format": "pdf",
+      "pages": [1, 2, 4, 6, 7],
+      "edition": "2027\\s*年\\s*6\\s*月\\s*9"
+    },
+    "gile-guide": {
+      "issuer": "光亚展线上展览平台 · 参展商须知",
+      "url": "https://wap.alighting.cn/zhanlan/guides.html",
+      "edition": "32\\s*届广州国际照明展览会"
+    },
+    "sz-notice": {
+      "issuer": "深圳市商务局 · 组展通知",
+      "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/post_13060859.html",
+      "edition": "第\\s*141\\s*届"
+    },
+    "sz-areas": {
+      "issuer": "深圳市商务局 · 通知附件 4",
+      "url": "https://www.sz.gov.cn/attachment/1/1767/1767573/13060859.pdf",
+      "format": "pdf",
+      "pages": [1],
+      "edition": "第\\s*141\\s*届"
+    },
+    "sz-guide": {
+      "issuer": "深圳市商务局 · 通知附件 2",
+      "url": "https://www.sz.gov.cn/attachment/1/1767/1767571/13060859.docx",
+      "format": "docx",
+      "edition": "第\\s*141\\s*届广交会深圳交易团"
+    },
+    "hk-spring": {
+      "issuer": "香港贸发局 · 春季灯饰展",
+      "url": "https://www.hktdc.com/event/hklightingfairse/en/fair-at-a-glance?fairCode=hklightingfairse&locale=en",
+      "edition": "Hong Kong International Lighting Fair\\s*\\(Spring Edition\\)\\s*[-–]\\s*Physical Fair\\s+\\w{3},\\s+\\d{1,2}\\s+\\w{3}\\s+2027"
+    },
+    "hk-spring-apply": {
+      "issuer": "香港贸发局 · 春季灯饰展报名公告",
+      "url": "https://hklightingfairse.hktdc.com/fairapplication/discount_en.html",
+      "edition": "International Lighting Fair\\s+2027"
+    },
+    "hk-smart": {
+      "issuer": "香港贸发局 · 智慧照明博览",
+      "url": "https://www.hktdc.com/event/smartlightingexpo/en/fair-at-a-glance?fairCode=smartlightingexpo&locale=en",
+      "edition": "Smart Lighting Expo\\s*[-–]\\s*Physical Fair\\s+\\w{3},\\s+\\d{1,2}\\s+\\w{3}\\s+2027"
+    },
+    "hk-smart-apply": {
+      "issuer": "香港贸发局 · 智慧照明博览报名公告",
+      "url": "https://smartlightingexpo.hktdc.com/fairapplication/discount_en.html",
+      "edition": "Smart Lighting EXPO\\s+2027"
+    },
+    "frankfurt": {
+      "issuer": "法兰克福展览 · Light + Building",
+      "url": "https://light-building.messefrankfurt.com/frankfurt/en/planning-preparation/exhibitors.html",
+      "edition": "Light\\s*\\+\\s*Building\\s+2028|\\.\\s*2028\\s+Frankfurt am Main"
+    }
+  },
+  "fairs": [
+    {
+      "name": "第 32 届广州国际照明展览会（光亚展）",
+      "region": "中国内地",
+      "fit": "优先跟踪。申请表设有商业建筑、工业仓储和智慧物联照明类别，可按实际展品选择。地点为广州中国进出口商品交易会展馆。",
+      "review": "如现场演示智慧灯管，按对应展位的用电规则确认临时用电。报名、付款和报图日期分别约束不同事项，尤其应向主办方确认晚申请或搭建安排。",
+      "facts": [
+        {
+          "label": "实体展期", "kind": "展期", "source": "gile", "locator": "展会资料及数据 / 日期及时间",
+          "pattern": "日期及时间\\s*(?P<y>\\d{4})\\s*年\\s*(?P<m>\\d{1,2})\\s*月\\s*(?P<d>\\d{1,2})\\s*日?\\s*[-–—至]\\s*(?P<d2>\\d{1,2})\\s*日",
+          "snapshot": ["2027-06-09", "2027-06-12"]
+        },
+        {
+          "label": "在线展位申请截止", "kind": "截止", "registration": true, "source": "gile-apply", "locator": "如何申请展位 / 在线申请",
+          "pattern": "申请截止至\\s*(?P<y>\\d{4})\\s*年\\s*(?P<m>\\d{1,2})\\s*月\\s*(?P<d>\\d{1,2})\\s*日",
+          "snapshot": "2027-05-20"
+        },
+        {
+          "label": "展位申请表及公司资料", "kind": "说明", "source": "gile-form", "page": 1, "locator": "第一部分 · 公司资料",
+          "pattern": "签名并盖章.{0,400}申请公司资料.{0,280}公司名称",
+          "value": "提交签字盖章的展位申请表，填写中英文公司名称、地址、展会联系人及联系方式，并按表勾选目标出口市场和已取得市场准入认证的地区。付款主体不同时填写对应公司及开票信息。",
+          "snapshot": true
+        },
+        {
+          "label": "展品和目标客户", "kind": "说明", "source": "gile-form", "page": 2, "locator": "第二部分 · 展商类别",
+          "pattern": "展出的展品类别及其相应配对的目标客户",
+          "value": "选择拟展出的产品或方案类别，并填写对应目标客户和工程应用场景。",
+          "snapshot": true
+        },
+        {
+          "label": "展品宣传素材（邀请提供）", "kind": "说明", "source": "gile-form", "page": 4, "locator": "第三部分 · 展品简介",
+          "pattern": "诚邀展商提供产品照片.{0,90}公司\\s*Logo",
+          "value": "产品照片至少 300 dpi，公司 Logo 可用 AI 或 PNG。",
+          "snapshot": true
+        },
+        {
+          "label": "展位选择及签章", "kind": "说明", "source": "gile-form", "page": 6, "locator": "第四、六部分",
+          "pattern": "(?=.*展位类型)(?=.*公司法人信息)(?=.*签字盖章)",
+          "value": "填写展位类型及相关信息，由公司填写法人信息并签字盖章。",
+          "snapshot": true
+        },
+        {
+          "label": "余款日期（合同条款）", "kind": "截止", "source": "gile-form", "page": 7, "locator": "第 5 条 · 付款条款",
+          "pattern": "余款须在\\s*(?P<y>\\d{4})\\s*年\\s*(?P<m>\\d{1,2})\\s*月\\s*(?P<d>\\d{1,2})\\s*日\\s*前",
+          "snapshot": "2027-03-20"
+        },
+        {
+          "label": "后签合同的付款规则", "kind": "说明", "source": "gile-form", "page": 7, "locator": "第 5 条 · 付款条款",
+          "pattern": "2027\\s*年\\s*3\\s*月\\s*1\\s*号以后签订.{0,35}5\\s*个\\s*工作日内支付展位费全款",
+          "value": "条款规定，2027 年 3 月 1 日以后签订的展位合同，须在 5 个工作日内付全款。",
+          "snapshot": true
+        },
+        {
+          "label": "标准展位布展材料", "kind": "说明", "source": "gile-guide", "locator": "标准展位说明 / 第 1、7、8 项",
+          "pattern": "(?=.*表格\\s*2《展台楣板》)(?=.*自带灯具.{0,35}照明电源开关箱)(?=.*电力及设备供应)",
+          "value": "提交楣板表。自带灯具演示须另外申请照明电源，额外设备及用电按须知提交对应表单。",
+          "snapshot": true
+        },
+        {
+          "label": "光地特装报图日期", "kind": "截止", "source": "gile-guide", "locator": "光地展位 / 承建公司",
+          "pattern": "需于\\s*(?P<y>\\d{4})\\s*年\\s*(?P<m>\\d{1,2})\\s*月\\s*(?P<d>\\d{1,2})\\s*日之前.{0,45}光地展台搭建申请",
+          "snapshot": "2027-05-15"
+        },
+        {
+          "label": "光地特装报审材料", "kind": "说明", "source": "gile-guide", "locator": "光地展位 / 承建公司、展位设计申请",
+          "pattern": "(?=.*光地展台搭建申请)(?=.*设计方案彩色效果图)(?=.*配电系统图)(?=.*施工单位营业执照)(?=.*展位保险单复印件)",
+          "value": "提供承建商资料、搭建申请、展台设计及配电图、用电与设计申请、安全承诺和施工相关文件，以及施工单位营业执照、现场负责人证件和展位保险材料。盖章及递交格式见须知。",
+          "snapshot": true
+        }
+      ]
+    },
+    {
+      "name": "第 141 届广交会出口展 · 照明产品",
+      "region": "中国内地",
+      "fit": "适合开发外贸采购客户。按深圳交易团一般性展位跟踪；深圳市发布的往届分配表显示强流明曾在第 138 届获配照明产品展位。[往届分配表第 13 页](https://www.sz.gov.cn/attachment/1/1611/1611320/12303653.pdf#page=13)",
+      "review": "此处的截止日和必交材料适用于第 141 届深圳交易团一般性展位。品牌展位和下一届申请请查看适用通知。[深圳市商务局通知公告](https://commerce.sz.gov.cn/xxgk/qt/tzgg_1/)",
+      "facts": [
+        {
+          "label": "第一期线下展期（通知计划）", "kind": "展期", "source": "sz-notice", "locator": "一、展览时间及形式",
+          "pattern": "第一期[：:]\\s*(?P<y>\\d{4})\\s*年\\s*(?P<m>\\d{1,2})\\s*月\\s*(?P<d>\\d{1,2})\\s*[-–—]\\s*(?P<d2>\\d{1,2})\\s*日",
+          "snapshot": ["2027-04-15", "2027-04-19"]
+        },
+        {
+          "label": "照明产品分期", "kind": "说明", "source": "sz-areas", "page": 1, "locator": "附表 · 第一期照明产品行",
+          "pattern": "(?=.*电子电气产品\\s+照明产品\\s+新能源)(?=.*第一期)",
+          "value": "照明产品安排在第一期，广州。",
+          "snapshot": true
+        },
+        {
+          "label": "深圳一般性展位截止", "kind": "截止", "registration": true, "source": "sz-notice", "locator": "三、申请起止时间",
+          "pattern": "一般性展位申请[：:]\\s*即日起\\s*[-–—至]\\s*(?P<y>\\d{4})年(?P<m>\\d{1,2})月(?P<d>\\d{1,2})日",
+          "snapshot": "2026-11-30"
+        },
+        {
+          "label": "申请及递交渠道", "kind": "说明", "source": "sz-guide", "locator": "一、一般性展位申请流程",
+          "pattern": "(?=.*登记确认公司及展品信息)(?=.*广交会企业网上业务平台)(?=.*确认递交申请)",
+          "value": "在参展易捷通登记公司和展品，打印申请表；再到深圳交易团平台填写企业、对公账户及发票信息，上传材料后确认递交。",
+          "snapshot": true
+        },
+        {
+          "label": "一般性展位必交材料", "kind": "说明", "source": "sz-guide", "locator": "一、申请流程 / 必须上传的公司基本材料",
+          "pattern": "必须上传的公司基本材料[：:]\\s*参展申请表.{0,35}企业法人营业执照.{0,60}海关进出口信用信息公示平台查询结果截图.{0,35}2026\\s*年\\s*1\\s*[-–—]\\s*10\\s*月完税证明",
+          "value": "参展申请表（签字盖章）、企业法人营业执照、海关进出口信用信息查询截图（加盖公章）、2026 年 1–10 月完税证明。",
+          "snapshot": true
+        },
+        {
+          "label": "首次申请或营业执照变更", "kind": "说明", "source": "sz-guide", "locator": "一、（二）材料递交注意事项",
+          "pattern": "新申请企业或变更营业执照信息企业均须携带其原件至交易团现场进行验审",
+          "value": "新申请企业或变更营业执照信息的企业，须按须知携原件到交易团现场验审。",
+          "snapshot": true
+        },
+        {
+          "label": "评分材料（按实际资质选交）", "kind": "说明", "source": "sz-guide", "locator": "一、申请流程 / 评分资质证书",
+          "pattern": "评分资质证书材料.{0,45}加分项.{0,190}发明专利.{0,20}注册商标",
+          "value": "按实际拥有情况上传盖章扫描件，例如符合要求的管理体系或行业认证、高新技术企业证书、专利和商标。",
+          "snapshot": true
+        },
+        {
+          "label": "联营参展（仅符合条件时）", "kind": "说明", "source": "sz-guide", "locator": "一、（三）联营参展申请要求",
+          "pattern": "(?=.*展位在\\s*3\\s*个及以上)(?=.*联营企业营业执照及双方联营供货关系的第三方证明材料)",
+          "value": "符合相应展区申请 3 个及以上展位等条件并申请联营时，另交联营企业营业执照及供货关系证明；如用发票证明，还需上传查验结果。",
+          "snapshot": true
+        }
+      ]
+    },
+    {
+      "name": "2027 香港贸发局智慧照明博览",
+      "region": "中国香港",
+      "fit": "适合展示智能控制、物联网灯具和场景节能方案。实体展在香港会议展览中心。",
+      "review": "本届内地展商的逐项材料清单待核实。报名前向香港贸发局确认适用展区、正式申请表和补报安排。[香港贸发局展商资源中心](https://www.hktdc.com/event/smartlightingexpo/en/resources-centre?fairCode=smartlightingexpo&locale=en)",
+      "facts": [
+        {
+          "label": "实体展期", "kind": "展期", "source": "hk-smart", "locator": "Fair at a Glance / Physical Fair",
+          "pattern": "Smart Lighting Expo\\s*[-–]\\s*Physical Fair\\s+\\w{3},\\s*(?P<d>\\d{1,2})\\s+(?P<mon>\\w+)\\s+(?P<y>\\d{4})\\s*[-–]\\s*\\w{3},\\s*(?P<d2>\\d{1,2})\\s+(?P<mon2>\\w+)\\s+(?P<y2>\\d{4})",
+          "snapshot": ["2027-04-20", "2027-04-23"]
+        },
+        {
+          "label": "展位申请截止（报名公告）", "kind": "截止", "registration": true, "source": "hk-smart-apply", "locator": "New Discount Schemes / 报名截止行",
+          "pattern": "The application deadline is\\s+(?P<d>\\d{1,2})(?:st|nd|rd|th)?\\s+(?P<mon>[A-Za-z]+)\\s+(?P<y>\\d{4})",
+          "snapshot": "2026-11-13"
+        }
+      ]
+    },
+    {
+      "name": "2027 香港国际春季灯饰展",
+      "region": "中国香港",
+      "fit": "适合以 LED 灯具成品面向外贸采购客户。实体展在香港会议展览中心，与智慧照明博览同期举办。",
+      "review": "本届内地展商的逐项材料清单待核实。正式申请入口需登录，所需附件和补报安排可向香港贸发局确认。[香港贸发局展位申请入口](https://www.hktdc.com/fairapplication/eoa/login.htm?fairId=1455&locale=en)",
+      "facts": [
+        {
+          "label": "实体展期", "kind": "展期", "source": "hk-spring", "locator": "Fair at a Glance / Physical Fair",
+          "pattern": "Hong Kong International Lighting Fair\\s*\\(Spring Edition\\)\\s*[-–]\\s*Physical Fair\\s+\\w{3},\\s*(?P<d>\\d{1,2})\\s+(?P<mon>\\w+)\\s+(?P<y>\\d{4})\\s*[-–]\\s*\\w{3},\\s*(?P<d2>\\d{1,2})\\s+(?P<mon2>\\w+)\\s+(?P<y2>\\d{4})",
+          "snapshot": ["2027-04-20", "2027-04-23"]
+        },
+        {
+          "label": "展位申请截止（报名公告）", "kind": "截止", "registration": true, "source": "hk-spring-apply", "locator": "New Discount Schemes / 报名截止行",
+          "pattern": "The application deadline is\\s+(?P<d>\\d{1,2})(?:st|nd|rd|th)?\\s+(?P<mon>[A-Za-z]+)\\s+(?P<y>\\d{4})",
+          "snapshot": "2026-11-13"
+        }
+      ]
+    },
+    {
+      "name": "2028 德国法兰克福 Light + Building",
+      "region": "海外",
+      "fit": "适合关注欧洲的专业照明和楼宇技术展，作为海外渠道储备。",
+      "review": "持续查看展商页面。正式申请开放后，以当届展位申请材料和条款为依据。",
+      "facts": [
+        {
+          "label": "实体展期", "kind": "展期", "source": "frankfurt", "locator": "展商页面页首",
+          "pattern": "(?P<d>\\d{1,2})\\.\\s*[-–]\\s*(?P<d2>\\d{1,2})\\.(?P<m>\\d{1,2})\\.(?P<y>\\d{4})\\s+Frankfurt am Main",
+          "snapshot": ["2028-03-05", "2028-03-10"]
+        },
+        {
+          "label": "意向登记及正式资料", "kind": "说明", "source": "frankfurt", "locator": "Information for Exhibitors / Inquiry form",
+          "pattern": "From early 2027, you.{0,5}ll find information here about exhibiting at Light \\+ Building 2028.{0,160}register your interest",
+          "value": "首次参展企业可登记意向，主办方预计 2027 年初公布进一步参展信息。正式报名截止和材料待发布。",
+          "snapshot": true
+        }
+      ]
+    }
+  ]
+}

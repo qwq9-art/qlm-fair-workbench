@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="强流明照明的展期、参展材料及来源工作台">
+  <title>展会工作台 · 强流明照明</title>
+  <style>/* DASHBOARD_STYLE */</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i></span>
+        <div><strong>强流明照明</strong><small>展会工作台</small></div>
+      </div>
+      <nav aria-label="工作台导航">
+        <button type="button" data-view="dashboard" aria-current="page"><span aria-hidden="true">▦</span>展会总览</button>
+        <button type="button" data-view="calendar"><span aria-hidden="true">▤</span>时间安排</button>
+        <button type="button" data-view="library"><span aria-hidden="true">◎</span>来源库</button>
+      </nav>
+      <div class="sidebar-footer"><span class="dot"></span><span id="workspace-mode">本地工作台</span></div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">参展计划</p>
+          <h1 id="view-title" tabindex="-1">展会总览</h1>
+        </div>
+        <div class="actions">
+          <button class="button secondary" id="export-button" type="button">导出数据</button>
+          <button class="button primary" id="refresh-button" type="button">联网刷新</button>
+        </div>
+      </header>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <div class="content">
+        <section id="dashboard" aria-label="展会总览">
+          <div class="hero">
+            <div class="hero-content">
+              <p id="focus-label"></p>
+              <h2 id="focus-name"></h2>
+              <div class="hero-date" id="focus-date"></div>
+              <button class="button hero-button" id="focus-action" type="button">查看展会详情</button>
+            </div>
+            <div class="hero-art" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+          </div>
+          <div id="metrics" class="metrics"></div>
+          <div class="dashboard-grid">
+            <section class="panel fair-panel">
+              <div class="panel-heading">
+                <div><h2>已跟踪展会</h2><p id="result-count"></p></div>
+                <button class="text-button" data-view="calendar" type="button">查看时间安排</button>
+              </div>
+              <div class="filters">
+                <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索展会、展品或场景" aria-label="搜索展会、展品或场景"></label>
+                <select id="region" aria-label="地区"><option value="">所有地区</option></select>
+                <select id="registration" aria-label="报名状态">
+                  <option value="">所有报名状态</option>
+                  <option value="open">截止日期未到</option>
+                  <option value="closed">已过截止日</option>
+                  <option value="unknown">截止待确认</option>
+                </select>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th scope="col">展会</th><th scope="col">展期</th><th scope="col">报名状态</th></tr></thead>
+                  <tbody id="fair-rows"></tbody>
+                </table>
+              </div>
+              <p class="empty" id="empty-fairs" hidden>没有符合条件的展会。</p>
+            </section>
+            <section class="panel deadlines-panel">
+              <div class="panel-heading"><h2>接下来的截止日期</h2></div>
+              <div id="next-deadlines"></div>
+            </section>
+          </div>
+        </section>
+        <section class="panel schedule-panel" id="calendar" aria-label="时间安排" hidden>
+          <div class="panel-heading">
+            <div><h2>展期与截止日期</h2><p>按日期排列，点击查看对应资料及依据。</p></div>
+            <select id="schedule-kind" aria-label="时间类型"><option value="">全部日期</option><option value="截止">只看截止日期</option><option value="展期">只看展期</option></select>
+          </div>
+          <div id="schedule-list"></div>
+        </section>
+        <section id="library" aria-label="来源库" hidden>
+          <section class="panel">
+            <div class="panel-heading"><div><h2>待跟踪展会</h2><p>从平台发现线索，展期已回到主办方页面核对。报名截止与材料待补。</p></div></div>
+            <div class="candidate-grid" id="candidate-list"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><div><h2>公司常用网站</h2><p id="source-count"></p></div></div>
+            <div class="source-groups" id="source-groups"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><div><h2>采集依据</h2><p>展期看官网，报名及材料看当届申请表和官方须知。</p></div></div>
+            <details class="source-details"><summary>查看本次配置的采集链接</summary><ul id="tracked-list"></ul></details>
+            <div class="methods" id="methods"></div>
+          </section>
+        </section>
+      </div>
+      <footer id="report-status"></footer>
+    </main>
+  </div>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-top"><div><p id="detail-region" class="eyebrow"></p><h2 id="detail-title"></h2></div><form method="dialog"><button class="button secondary" type="submit" aria-label="关闭详情">关闭</button></form></div>
+    <div id="detail-body"></div>
+  </dialog>
+  <script id="initial-data" type="application/json">{}<!-- DASHBOARD_DATA --></script>
+  <script>/* DASHBOARD_SCRIPT */</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+.env
+.env.*
+/hosted-workbench/
+/展会工作台.html
+/展会跟踪.md
+/展会跟踪快照.md
+/展会跟踪.json

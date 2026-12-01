@@ -1,0 +1,56 @@
+{
+  "groups": [
+    {
+      "name": "综合展会平台",
+      "sites": [
+        {"name": "10times", "url": "https://10times.com/", "role": "按国家、城市和行业查找展会"},
+        {"name": "EventsEye", "url": "https://www.eventseye.com/", "role": "按行业或展会名称查找线索"},
+        {"name": "TradeFairDates", "url": "https://www.tradefairdates.com/", "role": "按日期查找展会", "topic": "https://www.tradefairdates.com/Lights-Lighting-Trade-Shows-Y218-S1.html"},
+        {"name": "AUMA", "url": "https://www.auma.de/en", "role": "德国展览行业协会，适合查德国展会"},
+        {"name": "ChinaExhibition", "url": "https://www.chinaexhibition.com/", "role": "发现中国展会"}
+      ]
+    },
+    {
+      "name": "照明行业日历",
+      "sites": [
+        {"name": "Shine Lighting", "url": "https://www.shine.lighting/events/", "role": "全球照明展会日历"}
+      ]
+    },
+    {
+      "name": "主办方与行业协会",
+      "sites": [
+        {"name": "HKTDC", "url": "https://www.hktdc.com/", "role": "香港贸发局展会官网", "tracked": true},
+        {"name": "Messe Frankfurt", "url": "https://www.messefrankfurt.com/", "role": "法兰克福展览及相关子站", "tracked": true},
+        {"name": "Informa Markets", "url": "https://www.informamarkets.com/", "role": "旗下展会从各自的官方活动页核实"},
+        {"name": "RX Global", "url": "https://www.rxglobal.com/", "role": "旗下展会从各自的官方活动页核实"},
+        {"name": "UFI", "url": "https://www.ufi.org/", "role": "全球展览行业协会，可查行业资源"}
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "name": "上海国际商业及工程照明展",
+      "place": "上海",
+      "date": "2027-03-30 至 2027-04-02",
+      "fit": "商用照明、智能控制及工程项目",
+      "official": "https://www.hdeexpo.com/expolighting/",
+      "lead": "https://www.tradefairdates.com/Lights-Lighting-Trade-Shows-Y218-S1.html"
+    },
+    {
+      "name": "宁波国际照明展",
+      "place": "宁波",
+      "date": "2027-05-07 至 2027-05-09",
+      "fit": "LED 灯具及照明产业供应链",
+      "official": "https://nb.yishengexpo.com/",
+      "lead": "https://www.tradefairdates.com/Lights-Lighting-Trade-Shows-Y218-S1.html"
+    },
+    {
+      "name": "Light + Intelligent Building Middle East",
+      "place": "迪拜",
+      "date": "2027-01-12 至 2027-01-14",
+      "fit": "中东照明、智能楼宇及能源管理",
+      "official": "https://light-middle-east.ae.messefrankfurt.com/dubai/en.html",
+      "lead": "https://www.tradefairdates.com/Lights-Lighting-Trade-Shows-Y218-S1.html"
+    }
+  ]
+}
