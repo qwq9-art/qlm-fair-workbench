@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="强流明照明的展期、参展材料及来源工作台">
+  <title>展会工作台 · 强流明照明</title>
+  <style>:root {
+  color-scheme: light;
+  --bg: #f4f6fa; --white: #fff; --ink: #1b2339; --muted: #56627b;
+  --line: #e2e7f0; --brand: #3656b9; --navy: #141e37;
+  --soft: #eef2ff; --shadow: 0 4px 20px #20365e07;
+  font: 16px/1.5 "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+button, input, select { font: inherit; }
+button, select { cursor: pointer; }
+a { color: #2d4caa; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid #6c88ee; outline-offset: 3px; }
+[hidden] { display: none !important; }
+p, h1, h2, h3 { margin: 0; }
+.shell { min-height: 100vh; display: grid; grid-template-columns: 224px minmax(0, 1fr); }
+.sidebar { display: flex; position: sticky; top: 0; height: 100dvh; flex-direction: column; padding: 28px 16px 22px; background: var(--navy); color: #f4f6ff; }
+.brand { display: flex; align-items: center; gap: 12px; padding: 0 9px; margin: 1px 0 42px; }
+.brand strong { font-size: 17px; letter-spacing: .04em; }
+.brand small { color: #acb9dc; display: block; font-size: 13px; margin-top: 2px; }
+.brand-mark { width: 39px; height: 39px; flex: 0 0 39px; display: grid; place-items: center; border-radius: 11px; background: #5678e3; }
+.brand-mark i { height: 24px; width: 22px; background: #fff; clip-path: polygon(54% 0,100% 41%,58% 41%,58% 100%,0 59%,43% 59%); }
+nav { display: grid; gap: 8px; }
+nav button { border: 0; background: transparent; color: #c5cfe9; text-align: left; border-radius: 9px; padding: 11px 14px; display: flex; align-items: center; gap: 12px; font-size: 15px; }
+nav button span { width: 18px; font-size: 20px; line-height: 1; text-align: center; color: #9eb5ff; }
+nav button:hover, nav button[aria-current] { background: #293c70; color: #fff; }
+nav button[aria-current] { font-weight: 700; }
+.sidebar-footer { margin-top: auto; padding: 16px 8px 2px; border-top: 1px solid #354366; color: #becae3; display: flex; align-items: center; gap: 9px; font-size: 13px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: #81c6a7; }
+main { min-width: 0; }
+.topbar { min-height: 102px; display: flex; justify-content: space-between; gap: 18px; align-items: center; background: var(--white); padding: 17px clamp(20px, 4vw, 46px); border-bottom: 1px solid var(--line); }
+.eyebrow { color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .09em; }
+h1 { font-size: clamp(1.6rem, 3vw, 2rem); line-height: 1.28; margin-top: 4px; }
+h2 { font-size: 1.16rem; line-height: 1.4; }
+h3 { font-size: 1rem; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.button { border-radius: 9px; border: 1px solid transparent; padding: 9px 14px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+button:disabled { cursor: default; opacity: .65; }
+.primary { color: #fff; background: var(--brand); }
+.primary:hover:not(:disabled) { background: #29449c; }
+.secondary { color: var(--ink); border-color: var(--line); background: #fff; }
+.secondary:hover { background: var(--soft); }
+.content { max-width: 1520px; margin: auto; padding: 24px clamp(20px, 4vw, 46px); }
+.hero { position: relative; overflow: hidden; min-height: 196px; padding: 24px 28px; border-radius: 14px; background: linear-gradient(110deg, #253b86, #3f62c5); color: #fff; display: flex; align-items: center; }
+.hero-content { position: relative; z-index: 1; }
+.hero p { color: #d7e2ff; font-size: 14px; font-weight: 700; }
+.hero h2 { font-size: clamp(1.28rem, 2.7vw, 1.9rem); margin: 6px 0; letter-spacing: .01em; }
+.hero-date { color: #e8eeff; font-size: .96rem; }
+.hero-button { background: #fff; color: #284897; margin-top: 15px; padding: 7px 13px; }
+.hero-button:hover { background: #e8eeff; }
+.hero-art { position: absolute; width: 415px; height: 260px; right: -32px; top: -33px; opacity: .75; transform: rotate(-16deg); background: radial-gradient(ellipse at 72% 44%, #8baaff7a, transparent 67%); }
+.hero-art div { position: absolute; inset: 9% 0 9% 19%; border: 1px solid #a9c2ff75; border-radius: 50%; }
+.hero-art div:nth-child(2) { inset: 16% 8% 16% 26%; }
+.hero-art div:nth-child(3) { inset: 24% 16% 24% 34%; }
+.hero-art div:nth-child(4) { inset: 32% 24% 32% 42%; background: #a9c2ff21; }
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 17px 0; }
+.metric { border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 13px 17px; box-shadow: var(--shadow); }
+.metric strong { display: block; font: 700 1.85rem/1.13 "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; }
+.metric p { margin-top: 4px; font-size: 14px; color: var(--muted); }
+.dashboard-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, .37fr); gap: 17px; align-items: start; }
+.panel { background: var(--white); border: 1px solid var(--line); border-radius: 13px; box-shadow: var(--shadow); min-width: 0; }
+.panel-heading { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 18px 18px 14px; }
+.panel-heading p, .empty { color: var(--muted); font-size: 14px; margin-top: 3px; }
+.empty { padding: 10px 18px 20px; }
+.text-button { background: transparent; color: var(--brand); border: 0; font-weight: 700; font-size: 14px; padding: 4px 0; text-align: left; }
+.text-button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 18px 14px; }
+.search, select { border: 1px solid #d9e1ee; border-radius: 8px; color: var(--ink); background-color: #fff; }
+.search { display: flex; align-items: center; flex: 1 1 185px; min-width: 0; gap: 7px; padding: 0 8px; }
+.search span { color: var(--muted); font-size: 21px; }
+.search input { width: 100%; min-width: 0; border: 0; background: transparent; padding: 7px 1px; font-size: 14px; }
+select { appearance: none; padding: 7px 24px 7px 9px; font-size: 14px; background-image: linear-gradient(45deg, transparent 50%, #647189 50%), linear-gradient(135deg, #647189 50%, transparent 50%); background-position: calc(100% - 13px) 50%, calc(100% - 9px) 50%; background-size: 4px 4px; background-repeat: no-repeat; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+th { font-weight: 650; color: var(--muted); background: #f5f7fc; }
+th, td { padding: 10px 10px; border-bottom: 1px solid #e9edf5; }
+th:first-child, td:first-child { padding-left: 18px; }
+th:last-child, td:last-child { padding-right: 18px; }
+tr:last-child td { border-bottom: 0; }
+td small { display: block; color: var(--muted); font-size: .82rem; }
+.fair-link { font-size: 14px; line-height: 1.46; }
+.date-range { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pill { border-radius: 999px; padding: 3px 8px; display: inline-block; color: #536078; background: #edf0f5; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.pill.open { color: #12614b; background: #e5f6ee; }
+.pill.closed { color: #8d3737; background: #fbeeee; }
+.pill.unknown { color: #765414; background: #fff4d8; }
+.pill.live { color: #2649a5; background: #edf2ff; }
+.timeline { padding: 0 18px; }
+.timeline-item { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; padding: 12px 0; align-items: start; border-top: 1px solid var(--line); }
+.timeline-item:last-child { padding-bottom: 15px; }
+.day { background: var(--soft); color: #244796; border-radius: 8px; padding: 5px 4px; font: 700 .87rem/1.5 "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; text-align: center; }
+.timeline-item p { color: var(--muted); font-size: 14px; }
+.schedule-panel .timeline-item { grid-template-columns: 102px minmax(0, 1fr); align-items: center; }
+.schedule-panel .timeline-item time { width: fit-content; min-width: 97px; }
+#library .panel + .panel { margin-top: 16px; }
+.candidate-grid, .source-groups { padding: 0 18px 18px; display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.candidate, .source-group { background: #f8f9fd; border: 1px solid var(--line); border-radius: 10px; padding: 13px; }
+.candidate p, .source-group p { font-size: 14px; color: var(--muted); }
+.candidate .candidate-date { color: var(--ink); margin: 7px 0 3px; }
+.candidate-links { display: flex; gap: 12px; flex-wrap: wrap; font-size: 14px; margin-top: 10px; }
+.source-group ul { margin: 10px 0 0; padding: 0; list-style: none; }
+.source-group li { padding-top: 10px; }
+.source-group li + li { margin-top: 9px; border-top: 1px solid var(--line); }
+.source-group li a { font-weight: 650; }
+.source-group li .pill { margin-left: 6px; }
+.sources-extra { display: inline-block; font-size: 14px; margin-top: 3px; }
+.source-details { margin: 0 18px; }
+.source-details summary { cursor: pointer; color: var(--brand); font-size: 15px; }
+.source-details li { margin: 5px 0; }
+.methods { padding: 0 18px 12px; color: var(--muted); font-size: 14px; }
+.methods ul { padding-left: 22px; }
+.methods li { margin-bottom: 6px; }
+.notice { margin: 14px clamp(20px, 4vw, 46px) 0; background: #eaf0ff; border: 1px solid #d4def9; color: #264686; padding: 9px 14px; border-radius: 9px; font-size: 14px; }
+footer { padding: 0 clamp(20px, 4vw, 46px) 19px; color: var(--muted); font-size: 13px; }
+dialog { padding: 0; border: 1px solid var(--line); border-radius: 14px; width: min(780px, calc(100vw - 24px)); max-height: 88dvh; color: var(--ink); }
+dialog::backdrop { background: #101b38a0; }
+.dialog-top { position: sticky; top: 0; display: flex; align-items: start; justify-content: space-between; gap: 10px; background: #fff; border-bottom: 1px solid var(--line); padding: 18px 20px; }
+.dialog-top h2 { margin-top: 4px; font-size: 1.27rem; }
+#detail-body { padding: 18px 20px 22px; }
+.detail-note { color: var(--muted); margin-bottom: 12px; }
+.detail-row { border: 1px solid var(--line); border-radius: 9px; padding: 11px 12px; margin: 8px 0; }
+.detail-row > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 9px; margin-bottom: 3px; }
+.detail-row > p { font-size: 14px; }
+.detail-row .evidence { margin-top: 6px; color: var(--muted); font-size: 13px; }
+@media (max-width: 1130px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .source-groups, .candidate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .shell { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; padding: 11px 14px; gap: 10px; }
+  .brand { margin: 0; padding: 0; }
+  .brand-mark { width: 34px; height: 34px; flex-basis: 34px; }
+  nav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  nav button { padding: 7px; gap: 5px; justify-content: center; white-space: nowrap; font-size: 14px; }
+  .sidebar-footer { display: none; }
+  .topbar { min-height: 82px; }
+  .topbar, .content { padding-left: 14px; padding-right: 14px; }
+  .hero { padding: 18px; min-height: 165px; }
+  .hero-art { opacity: .35; right: -180px; }
+  .metrics { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .metric { padding: 10px 12px; }
+  .candidate-grid, .source-groups { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .table-wrap { overflow: visible; }
+  .fair-panel thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .fair-panel table, .fair-panel tbody { display: block; }
+  .fair-panel tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 9px; padding: 12px 18px; border-top: 1px solid var(--line); align-items: start; }
+  .fair-panel td { padding: 0; border: 0; }
+  .fair-panel td:first-child { grid-column: 1 / -1; }
+  .fair-panel td:last-child { justify-self: end; }
+  .fair-panel .date-range { white-space: normal; }
+}
+@media (max-width: 400px) {
+  .topbar { flex-wrap: wrap; gap: 9px; }
+  .filters select { flex: 1 1 auto; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i></span>
+        <div><strong>强流明照明</strong><small>展会工作台</small></div>
+      </div>
+      <nav aria-label="工作台导航">
+        <button type="button" data-view="dashboard" aria-current="page"><span aria-hidden="true">▦</span>展会总览</button>
+        <button type="button" data-view="calendar"><span aria-hidden="true">▤</span>时间安排</button>
+        <button type="button" data-view="library"><span aria-hidden="true">◎</span>来源库</button>
+      </nav>
+      <div class="sidebar-footer"><span class="dot"></span><span id="workspace-mode">本地工作台</span></div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">参展计划</p>
+          <h1 id="view-title" tabindex="-1">展会总览</h1>
+        </div>
+        <div class="actions">
+          <button class="button secondary" id="export-button" type="button">导出数据</button>
+          <button class="button primary" id="refresh-button" type="button">联网刷新</button>
+        </div>
+      </header>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <div class="content">
+        <section id="dashboard" aria-label="展会总览">
+          <div class="hero">
+            <div class="hero-content">
+              <p id="focus-label"></p>
+              <h2 id="focus-name"></h2>
+              <div class="hero-date" id="focus-date"></div>
+              <button class="button hero-button" id="focus-action" type="button">查看展会详情</button>
+            </div>
+            <div class="hero-art" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+          </div>
+          <div id="metrics" class="metrics"></div>
+          <div class="dashboard-grid">
+            <section class="panel fair-panel">
+              <div class="panel-heading">
+                <div><h2>已跟踪展会</h2><p id="result-count"></p></div>
+                <button class="text-button" data-view="calendar" type="button">查看时间安排</button>
+              </div>
+              <div class="filters">
+                <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索展会、展品或场景" aria-label="搜索展会、展品或场景"></label>
+                <select id="region" aria-label="地区"><option value="">所有地区</option></select>
+                <select id="registration" aria-label="报名状态">
+                  <option value="">所有报名状态</option>
+                  <option value="open">截止日期未到</option>
+                  <option value="closed">已过截止日</option>
+                  <option value="unknown">截止待确认</option>
+                </select>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th scope="col">展会</th><th scope="col">展期</th><th scope="col">报名状态</th></tr></thead>
+                  <tbody id="fair-rows"></tbody>
+                </table>
+              </div>
+              <p class="empty" id="empty-fairs" hidden>没有符合条件的展会。</p>
+            </section>
+            <section class="panel deadlines-panel">
+              <div class="panel-heading"><h2>接下来的截止日期</h2></div>
+              <div id="next-deadlines"></div>
+            </section>
+          </div>
+        </section>
+        <section class="panel schedule-panel" id="calendar" aria-label="时间安排" hidden>
+          <div class="panel-heading">
+            <div><h2>展期与截止日期</h2><p>按日期排列，点击查看对应资料及依据。</p></div>
+            <select id="schedule-kind" aria-label="时间类型"><option value="">全部日期</option><option value="截止">只看截止日期</option><option value="展期">只看展期</option></select>
+          </div>
+          <div id="schedule-list"></div>
+        </section>
+        <section id="library" aria-label="来源库" hidden>
+          <section class="panel">
+            <div class="panel-heading"><div><h2>待跟踪展会</h2><p>从平台发现线索，展期已回到主办方页面核对。报名截止与材料待补。</p></div></div>
+            <div class="candidate-grid" id="candidate-list"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><div><h2>公司常用网站</h2><p id="source-count"></p></div></div>
+            <div class="source-groups" id="source-groups"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><div><h2>采集依据</h2><p>展期看官网，报名及材料看当届申请表和官方须知。</p></div></div>
+            <details class="source-details"><summary>查看本次配置的采集链接</summary><ul id="tracked-list"></ul></details>
+            <div class="methods" id="methods"></div>
+          </section>
+        </section>
+      </div>
+      <footer id="report-status"></footer>
+    </main>
+  </div>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-top"><div><p id="detail-region" class="eyebrow"></p><h2 id="detail-title"></h2></div><form method="dialog"><button class="button secondary" type="submit" aria-label="关闭详情">关闭</button></form></div>
+    <div id="detail-body"></div>
+  </dialog>
+  <script id="initial-data" type="application/json">{"report": {"date": "2026-12-01", "online": false, "snapshot_date": "2026-12-01", "scope": "首批覆盖广州、香港及法兰克福。按照强流明公开产品资料中的智慧灯管、停车场节能照明、商业及工业照明筛选，具体参展产品和申报资质由公司确认。", "method": ["遴选展会时参考强流明的[公开产品资料](https://www.qlm-smart.com/uploads/files/20240129/15159134c6178d978b4d2b06858dfe9f.pdf#page=4)和[智慧灯管说明书](https://www.qlm-smart.com/uploads/files/20240131/2ba193c46306dd8b963bbb8e8c1c0ffd.pdf#page=1)，优先覆盖照明专业展及有照明展区的出口展。", "展期取本届官网的实体展日期或商务主管部门的分期公告。报名期限取参展商申请页或所属交易团通知。展品与资料要求取当届申请表、参展商手册或属地通知附件。", "按展会、年份或届次和展商身份核对，将展期、展位报名、付款节点、布展和加分材料分别记录。来源链接附具体章节或页码。涉及不同展位类型或申请条件时逐条标注。", "联网采集通过逐页规则检查年份、标题和关键字段。找不到匹配证据或来源暂时打不开时，报告标记复核状态，有已核对结果的字段附快照。第三方展会平台适合作为发现线索，报名规则须追回当届主办方文件。", "同一来源出现多个不同日期时标记待复核，不自动挑选。不同来源各自保留，遇到不同口径时展会条目附复核说明。"], "fairs": [{"name": "第 32 届广州国际照明展览会（光亚展）", "region": "中国内地", "fit": "优先跟踪。申请表设有商业建筑、工业仓储和智慧物联照明类别，可按实际展品选择。地点为广州中国进出口商品交易会展馆。", "review": "如现场演示智慧灯管，按对应展位的用电规则确认临时用电。报名、付款和报图日期分别约束不同事项，尤其应向主办方确认晚申请或搭建安排。", "facts": [{"label": "实体展期", "kind": "展期", "value": ["2027-06-09", "2027-06-12"], "display": "2027-06-09 至 2027-06-12", "status": "已核对快照", "issuer": "光亚展官网", "url": "https://gile.gymf.com.cn/overview/about", "locator": "展会资料及数据 / 日期及时间", "registration": false}, {"label": "在线展位申请截止", "kind": "截止", "value": "2027-05-20", "display": "2027-05-20", "status": "已核对快照", "issuer": "光亚展线上展览平台", "url": "https://wap.alighting.cn/zhanlan/apply.html", "locator": "如何申请展位 / 在线申请", "registration": true}, {"label": "展位申请表及公司资料", "kind": "说明", "value": "提交签字盖章的展位申请表，填写中英文公司名称、地址、展会联系人及联系方式，并按表勾选目标出口市场和已取得市场准入认证的地区。付款主体不同时填写对应公司及开票信息。", "display": "提交签字盖章的展位申请表，填写中英文公司名称、地址、展会联系人及联系方式，并按表勾选目标出口市场和已取得市场准入认证的地区。付款主体不同时填写对应公司及开票信息。", "status": "已核对快照", "issuer": "法兰克福展览 · 2027 参展申请表", "url": "https://guangzhou-international-lighting-exhibition.hk.messefrankfurt.com/content/dam/messefrankfurt-redaktion/guangzhouinternationallightingexhibition/gile27/2027GILE%E7%94%B3%E8%AF%B7%E8%A1%A8_CN_2027_1105.pdf#page=1", "locator": "第一部分 · 公司资料", "registration": false}, {"label": "展品和目标客户", "kind": "说明", "value": "选择拟展出的产品或方案类别，并填写对应目标客户和工程应用场景。", "display": "选择拟展出的产品或方案类别，并填写对应目标客户和工程应用场景。", "status": "已核对快照", "issuer": "法兰克福展览 · 2027 参展申请表", "url": "https://guangzhou-international-lighting-exhibition.hk.messefrankfurt.com/content/dam/messefrankfurt-redaktion/guangzhouinternationallightingexhibition/gile27/2027GILE%E7%94%B3%E8%AF%B7%E8%A1%A8_CN_2027_1105.pdf#page=2", "locator": "第二部分 · 展商类别", "registration": false}, {"label": "展品宣传素材（邀请提供）", "kind": "说明", "value": "产品照片至少 300 dpi，公司 Logo 可用 AI 或 PNG。", "display": "产品照片至少 300 dpi，公司 Logo 可用 AI 或 PNG。", "status": "已核对快照", "issuer": "法兰克福展览 · 2027 参展申请表", "url": "https://guangzhou-international-lighting-exhibition.hk.messefrankfurt.com/content/dam/messefrankfurt-redaktion/guangzhouinternationallightingexhibition/gile27/2027GILE%E7%94%B3%E8%AF%B7%E8%A1%A8_CN_2027_1105.pdf#page=4", "locator": "第三部分 · 展品简介", "registration": false}, {"label": "展位选择及签章", "kind": "说明", "value": "填写展位类型及相关信息，由公司填写法人信息并签字盖章。", "display": "填写展位类型及相关信息，由公司填写法人信息并签字盖章。", "status": "已核对快照", "issuer": "法兰克福展览 · 2027 参展申请表", "url": "https://guangzhou-international-lighting-exhibition.hk.messefrankfurt.com/content/dam/messefrankfurt-redaktion/guangzhouinternationallightingexhibition/gile27/2027GILE%E7%94%B3%E8%AF%B7%E8%A1%A8_CN_2027_1105.pdf#page=6", "locator": "第四、六部分", "registration": false}, {"label": "余款日期（合同条款）", "kind": "截止", "value": "2027-03-20", "display": "2027-03-20", "status": "已核对快照", "issuer": "法兰克福展览 · 2027 参展申请表", "url": "https://guangzhou-international-lighting-exhibition.hk.messefrankfurt.com/content/dam/messefrankfurt-redaktion/guangzhouinternationallightingexhibition/gile27/2027GILE%E7%94%B3%E8%AF%B7%E8%A1%A8_CN_2027_1105.pdf#page=7", "locator": "第 5 条 · 付款条款", "registration": false}, {"label": "后签合同的付款规则", "kind": "说明", "value": "条款规定，2027 年 3 月 1 日以后签订的展位合同，须在 5 个工作日内付全款。", "display": "条款规定，2027 年 3 月 1 日以后签订的展位合同，须在 5 个工作日内付全款。", "status": "已核对快照", "issuer": "法兰克福展览 · 2027 参展申请表", "url": "https://guangzhou-international-lighting-exhibition.hk.messefrankfurt.com/content/dam/messefrankfurt-redaktion/guangzhouinternationallightingexhibition/gile27/2027GILE%E7%94%B3%E8%AF%B7%E8%A1%A8_CN_2027_1105.pdf#page=7", "locator": "第 5 条 · 付款条款", "registration": false}, {"label": "标准展位布展材料", "kind": "说明", "value": "提交楣板表。自带灯具演示须另外申请照明电源，额外设备及用电按须知提交对应表单。", "display": "提交楣板表。自带灯具演示须另外申请照明电源，额外设备及用电按须知提交对应表单。", "status": "已核对快照", "issuer": "光亚展线上展览平台 · 参展商须知", "url": "https://wap.alighting.cn/zhanlan/guides.html", "locator": "标准展位说明 / 第 1、7、8 项", "registration": false}, {"label": "光地特装报图日期", "kind": "截止", "value": "2027-05-15", "display": "2027-05-15", "status": "已核对快照", "issuer": "光亚展线上展览平台 · 参展商须知", "url": "https://wap.alighting.cn/zhanlan/guides.html", "locator": "光地展位 / 承建公司", "registration": false}, {"label": "光地特装报审材料", "kind": "说明", "value": "提供承建商资料、搭建申请、展台设计及配电图、用电与设计申请、安全承诺和施工相关文件，以及施工单位营业执照、现场负责人证件和展位保险材料。盖章及递交格式见须知。", "display": "提供承建商资料、搭建申请、展台设计及配电图、用电与设计申请、安全承诺和施工相关文件，以及施工单位营业执照、现场负责人证件和展位保险材料。盖章及递交格式见须知。", "status": "已核对快照", "issuer": "光亚展线上展览平台 · 参展商须知", "url": "https://wap.alighting.cn/zhanlan/guides.html", "locator": "光地展位 / 承建公司、展位设计申请", "registration": false}]}, {"name": "第 141 届广交会出口展 · 照明产品", "region": "中国内地", "fit": "适合开发外贸采购客户。按深圳交易团一般性展位跟踪；深圳市发布的往届分配表显示强流明曾在第 138 届获配照明产品展位。[往届分配表第 13 页](https://www.sz.gov.cn/attachment/1/1611/1611320/12303653.pdf#page=13)", "review": "此处的截止日和必交材料适用于第 141 届深圳交易团一般性展位。品牌展位和下一届申请请查看适用通知。[深圳市商务局通知公告](https://commerce.sz.gov.cn/xxgk/qt/tzgg_1/)", "facts": [{"label": "第一期线下展期（通知计划）", "kind": "展期", "value": ["2027-04-15", "2027-04-19"], "display": "2027-04-15 至 2027-04-19", "status": "已核对快照", "issuer": "深圳市商务局 · 组展通知", "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/post_13060859.html", "locator": "一、展览时间及形式", "registration": false}, {"label": "照明产品分期", "kind": "说明", "value": "照明产品安排在第一期，广州。", "display": "照明产品安排在第一期，广州。", "status": "已核对快照", "issuer": "深圳市商务局 · 通知附件 4", "url": "https://www.sz.gov.cn/attachment/1/1767/1767573/13060859.pdf#page=1", "locator": "附表 · 第一期照明产品行", "registration": false}, {"label": "深圳一般性展位截止", "kind": "截止", "value": "2026-11-30", "display": "2026-11-30（日期已过）", "status": "已核对快照", "issuer": "深圳市商务局 · 组展通知", "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/post_13060859.html", "locator": "三、申请起止时间", "registration": true}, {"label": "申请及递交渠道", "kind": "说明", "value": "在参展易捷通登记公司和展品，打印申请表；再到深圳交易团平台填写企业、对公账户及发票信息，上传材料后确认递交。", "display": "在参展易捷通登记公司和展品，打印申请表；再到深圳交易团平台填写企业、对公账户及发票信息，上传材料后确认递交。", "status": "已核对快照", "issuer": "深圳市商务局 · 通知附件 2", "url": "https://www.sz.gov.cn/attachment/1/1767/1767571/13060859.docx", "locator": "一、一般性展位申请流程", "registration": false}, {"label": "一般性展位必交材料", "kind": "说明", "value": "参展申请表（签字盖章）、企业法人营业执照、海关进出口信用信息查询截图（加盖公章）、2026 年 1–10 月完税证明。", "display": "参展申请表（签字盖章）、企业法人营业执照、海关进出口信用信息查询截图（加盖公章）、2026 年 1–10 月完税证明。", "status": "已核对快照", "issuer": "深圳市商务局 · 通知附件 2", "url": "https://www.sz.gov.cn/attachment/1/1767/1767571/13060859.docx", "locator": "一、申请流程 / 必须上传的公司基本材料", "registration": false}, {"label": "首次申请或营业执照变更", "kind": "说明", "value": "新申请企业或变更营业执照信息的企业，须按须知携原件到交易团现场验审。", "display": "新申请企业或变更营业执照信息的企业，须按须知携原件到交易团现场验审。", "status": "已核对快照", "issuer": "深圳市商务局 · 通知附件 2", "url": "https://www.sz.gov.cn/attachment/1/1767/1767571/13060859.docx", "locator": "一、（二）材料递交注意事项", "registration": false}, {"label": "评分材料（按实际资质选交）", "kind": "说明", "value": "按实际拥有情况上传盖章扫描件，例如符合要求的管理体系或行业认证、高新技术企业证书、专利和商标。", "display": "按实际拥有情况上传盖章扫描件，例如符合要求的管理体系或行业认证、高新技术企业证书、专利和商标。", "status": "已核对快照", "issuer": "深圳市商务局 · 通知附件 2", "url": "https://www.sz.gov.cn/attachment/1/1767/1767571/13060859.docx", "locator": "一、申请流程 / 评分资质证书", "registration": false}, {"label": "联营参展（仅符合条件时）", "kind": "说明", "value": "符合相应展区申请 3 个及以上展位等条件并申请联营时，另交联营企业营业执照及供货关系证明；如用发票证明，还需上传查验结果。", "display": "符合相应展区申请 3 个及以上展位等条件并申请联营时，另交联营企业营业执照及供货关系证明；如用发票证明，还需上传查验结果。", "status": "已核对快照", "issuer": "深圳市商务局 · 通知附件 2", "url": "https://www.sz.gov.cn/attachment/1/1767/1767571/13060859.docx", "locator": "一、（三）联营参展申请要求", "registration": false}]}, {"name": "2027 香港贸发局智慧照明博览", "region": "中国香港", "fit": "适合展示智能控制、物联网灯具和场景节能方案。实体展在香港会议展览中心。", "review": "本届内地展商的逐项材料清单待核实。报名前向香港贸发局确认适用展区、正式申请表和补报安排。[香港贸发局展商资源中心](https://www.hktdc.com/event/smartlightingexpo/en/resources-centre?fairCode=smartlightingexpo&locale=en)", "facts": [{"label": "实体展期", "kind": "展期", "value": ["2027-04-20", "2027-04-23"], "display": "2027-04-20 至 2027-04-23", "status": "已核对快照", "issuer": "香港贸发局 · 智慧照明博览", "url": "https://www.hktdc.com/event/smartlightingexpo/en/fair-at-a-glance?fairCode=smartlightingexpo&locale=en", "locator": "Fair at a Glance / Physical Fair", "registration": false}, {"label": "展位申请截止（报名公告）", "kind": "截止", "value": "2026-11-13", "display": "2026-11-13（日期已过）", "status": "已核对快照", "issuer": "香港贸发局 · 智慧照明博览报名公告", "url": "https://smartlightingexpo.hktdc.com/fairapplication/discount_en.html", "locator": "New Discount Schemes / 报名截止行", "registration": true}]}, {"name": "2027 香港国际春季灯饰展", "region": "中国香港", "fit": "适合以 LED 灯具成品面向外贸采购客户。实体展在香港会议展览中心，与智慧照明博览同期举办。", "review": "本届内地展商的逐项材料清单待核实。正式申请入口需登录，所需附件和补报安排可向香港贸发局确认。[香港贸发局展位申请入口](https://www.hktdc.com/fairapplication/eoa/login.htm?fairId=1455&locale=en)", "facts": [{"label": "实体展期", "kind": "展期", "value": ["2027-04-20", "2027-04-23"], "display": "2027-04-20 至 2027-04-23", "status": "已核对快照", "issuer": "香港贸发局 · 春季灯饰展", "url": "https://www.hktdc.com/event/hklightingfairse/en/fair-at-a-glance?fairCode=hklightingfairse&locale=en", "locator": "Fair at a Glance / Physical Fair", "registration": false}, {"label": "展位申请截止（报名公告）", "kind": "截止", "value": "2026-11-13", "display": "2026-11-13（日期已过）", "status": "已核对快照", "issuer": "香港贸发局 · 春季灯饰展报名公告", "url": "https://hklightingfairse.hktdc.com/fairapplication/discount_en.html", "locator": "New Discount Schemes / 报名截止行", "registration": true}]}, {"name": "2028 德国法兰克福 Light + Building", "region": "海外", "fit": "适合关注欧洲的专业照明和楼宇技术展，作为海外渠道储备。", "review": "持续查看展商页面。正式申请开放后，以当届展位申请材料和条款为依据。", "facts": [{"label": "实体展期", "kind": "展期", "value": ["2028-03-05", "2028-03-10"], "display": "2028-03-05 至 2028-03-10", "status": "已核对快照", "issuer": "法兰克福展览 · Light + Building", "url": "https://light-building.messefrankfurt.com/frankfurt/en/planning-preparation/exhibitors.html", "locator": "展商页面页首", "registration": false}, {"label": "意向登记及正式资料", "kind": "说明", "value": "首次参展企业可登记意向，主办方预计 2027 年初公布进一步参展信息。正式报名截止和材料待发布。", "display": "首次参展企业可登记意向，主办方预计 2027 年初公布进一步参展信息。正式报名截止和材料待发布。", "status": "已核对快照", "issuer": "法兰克福展览 · Light + Building", "url": "https://light-building.messefrankfurt.com/frankfurt/en/planning-preparation/exhibitors.html", "locator": "Information for Exhibitors / Inquiry form", "registration": false}]}], "errors": []}, "catalog": {"groups": [{"name": "综合展会平台", "sites": [{"name": "10times", "url": "https://10times.com/", "role": "按国家、城市和行业查找展会"}, {"name": "EventsEye", "url": "https://www.eventseye.com/", "role": "按行业或展会名称查找线索"}, {"name": "TradeFairDates", "url": "https://www.tradefairdates.com/", "role": "按日期查找展会", "topic": "https://www.tradefairdates.com/Lights-Lighting-Trade-Shows-Y218-S1.html"}, {"name": "AUMA", "url": "https://www.auma.de/en", "role": "德国展览行业协会，适合查德国展会"}, {"name": "ChinaExhibition", "url": "https://www.chinaexhibition.com/", "role": "发现中国展会"}]}, {"name": "照明行业日历", "sites": [{"name": "Shine Lighting", "url": "https://www.shine.lighting/events/", "role": "全球照明展会日历"}]}, {"name": "主办方与行业协会", "sites": [{"name": "HKTDC", "url": "https://www.hktdc.com/", "role": "香港贸发局展会官网", "tracked": true}, {"name": "Messe Frankfurt", "url": "https://www.messefrankfurt.com/", "role": "法兰克福展览及相关子站", "tracked": true}, {"name": "Informa Markets", "url": "https://www.informamarkets.com/", "role": "旗下展会从各自的官方活动页核实"}, {"name": "RX Global", "url": "https://www.rxglobal.com/", "role": "旗下展会从各自的官方活动页核实"}, {"name": "UFI", "url": "https://www.ufi.org/", "role": "全球展览行业协会，可查行业资源"}]}], "candidates": [{"name": "上海国际商业及工程照明展", "place": "上海", "date": "2027-03-30 至 2027-04-02", "fit": "商用照明、智能控制及工程项目", "official": "https://www.hdeexpo.com/expolighting/", "lead": "https://www.tradefairdates.com/Lights-Lighting-Trade-Shows-Y218-S1.html"}, {"name": "宁波国际照明展", "place": "宁波", "date": "2027-05-07 至 2027-05-09", "fit": "LED 灯具及照明产业供应链", "official": "https://nb.yishengexpo.com/", "lead": "https://www.tradefairdates.com/Lights-Lighting-Trade-Shows-Y218-S1.html"}, {"name": "Light + Intelligent Building Middle East", "place": "迪拜", "date": "2027-01-12 至 2027-01-14", "fit": "中东照明、智能楼宇及能源管理", "official": "https://light-middle-east.ae.messefrankfurt.com/dubai/en.html", "lead": "https://www.tradefairdates.com/Lights-Lighting-Trade-Shows-Y218-S1.html"}]}, "sourceCount": 12, "serverEnabled": false}</script>
+  <script>"use strict";
+
+const byId = (id) => document.getElementById(id);
+let data = JSON.parse(byId("initial-data").textContent);
+const titles = {dashboard: "展会总览", calendar: "时间安排", library: "来源库"};
+const registrationLabels = {open: "未到截止日", closed: "已过截止日", unknown: "截止待确认"};
+
+if (!data.serverEnabled) {
+  const todayChina = new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  data.report.date = todayChina;
+  for (const fact of data.report.fairs.flatMap((fair) => fair.facts)) {
+    if (fact.kind !== "截止" || !fact.value) continue;
+    const note = fact.value < todayChina ? "（日期已过）" : fact.value === todayChina ? "（今天）" : "";
+    fact.display = fact.value + note;
+  }
+}
+
+function element(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value != null) node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+
+function link(title, url) {
+  const parsed = new URL(url);
+  if (parsed.protocol !== "https:") return element("span", title);
+  const node = element("a", title);
+  node.href = parsed.href;
+  node.target = "_blank";
+  node.rel = "noopener noreferrer";
+  return node;
+}
+
+function appendTextWithLinks(parent, text) {
+  const pattern = /\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g;
+  let from = 0;
+  for (const match of text.matchAll(pattern)) {
+    parent.append(text.slice(from, match.index), link(match[1], match[2]));
+    from = match.index + match[0].length;
+  }
+  parent.append(text.slice(from));
+}
+
+function stateOf(fair) {
+  const registration = fair.facts.find((fact) => fact.registration);
+  if (!registration?.value) return "unknown";
+  return registration.value >= data.report.date ? "open" : "closed";
+}
+
+function openDetail(fair) {
+  byId("detail-title").textContent = fair.name;
+  byId("detail-region").textContent = fair.region;
+  const fit = element("p", null, "detail-note");
+  const review = element("p", null, "detail-note");
+  appendTextWithLinks(fit, fair.fit);
+  appendTextWithLinks(review, fair.review);
+  const facts = fair.facts.map((fact) => {
+    const row = element("article", null, "detail-row");
+    const heading = element("div");
+    const tone = fact.status === "本次抓取" ? "live" : fact.status.includes("复核") || fact.status.includes("显示快照") ? "unknown" : "";
+    heading.append(element("h3", fact.label), element("span", fact.status, "pill " + tone));
+    const evidence = element("p", null, "evidence");
+    evidence.append(link(fact.issuer, fact.url), " · " + fact.locator);
+    row.append(heading, element("p", fact.display), evidence);
+    return row;
+  });
+  byId("detail-body").replaceChildren(fit, review, ...facts);
+  const dialog = byId("detail");
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+}
+
+function fairButton(fair) {
+  const button = element("button", fair.name, "text-button fair-link");
+  button.type = "button";
+  button.addEventListener("click", () => openDetail(fair));
+  return button;
+}
+
+function dates() {
+  const items = [];
+  for (const fair of data.report.fairs) {
+    for (const fact of fair.facts) {
+      if (fact.value && (fact.kind === "展期" || fact.kind === "截止")) {
+        items.push({fair, fact, date: fact.kind === "展期" ? fact.value[0] : fact.value});
+      }
+    }
+  }
+  return items.sort((a, b) => a.date.localeCompare(b.date));
+}
+
+function dateText(date) {
+  return Number(date.slice(5, 7)) + " 月 " + Number(date.slice(8, 10)) + " 日";
+}
+
+function timeline(items, brief) {
+  if (!items.length) return element("p", "当前没有符合条件的日期。", "empty");
+  const list = element("div", null, "timeline");
+  for (const item of items) {
+    const row = element("article", null, "timeline-item");
+    const time = element("time", brief ? item.date.slice(5).replace("-", "/") : item.date, "day");
+    time.dateTime = item.date;
+    const description = element("div");
+    description.append(fairButton(item.fair), element("p", brief ? item.fact.label : item.fact.label + " · " + item.fact.display));
+    row.append(time, description);
+    list.append(row);
+  }
+  return list;
+}
+
+function renderFairs() {
+  const query = byId("search").value.trim().toLowerCase();
+  const region = byId("region").value;
+  const status = byId("registration").value;
+  const fairs = data.report.fairs.filter((fair) =>
+    (!region || fair.region === region) &&
+    (!status || stateOf(fair) === status) &&
+    (fair.name + " " + fair.fit + fair.facts.map((fact) => fact.display).join(" ")).toLowerCase().includes(query)
+  );
+  const rows = fairs.map((fair) => {
+    const row = element("tr");
+    const name = element("td");
+    name.append(fairButton(fair), element("small", fair.region));
+    const period = fair.facts.find((fact) => fact.kind === "展期")?.value;
+    const date = element("td", period ? dateText(period[0]) + " – " + dateText(period[1]) : "展期待确认", "date-range");
+    if (period) date.append(element("small", period[0].slice(0, 4)));
+    const tag = element("td");
+    const state = stateOf(fair);
+    tag.append(element("span", registrationLabels[state], "pill " + state));
+    row.append(name, date, tag);
+    return row;
+  });
+  byId("result-count").textContent = "显示 " + fairs.length + " 场，共 " + data.report.fairs.length + " 场";
+  byId("fair-rows").replaceChildren(...rows);
+  byId("empty-fairs").hidden = Boolean(fairs.length);
+}
+
+function renderSummary() {
+  const fair = data.report.fairs[0];
+  const period = fair.facts.find((fact) => fact.kind === "展期");
+  const application = fair.facts.find((fact) => fact.registration);
+  byId("focus-label").textContent = "优先跟踪 · " + fair.region;
+  byId("focus-name").textContent = fair.name;
+  byId("focus-date").textContent = [period?.display, application?.display && "展位申请 " + application.display].filter(Boolean).join("　｜　");
+  byId("focus-action").onclick = () => openDetail(fair);
+  const metrics = [
+    [data.report.fairs.length, "已跟踪展会"],
+    [data.report.fairs.filter((item) => stateOf(item) === "open").length, "未到报名截止日"],
+    [data.report.fairs.filter((item) => stateOf(item) === "closed").length, "已过报名截止日"],
+    [data.sourceCount, "已配置采集来源"],
+  ].map(([number, label]) => {
+    const card = element("div", null, "metric");
+    card.append(element("strong", number), element("p", label));
+    return card;
+  });
+  byId("metrics").replaceChildren(...metrics);
+  const upcoming = dates().filter((item) => item.fact.kind === "截止" && item.date >= data.report.date);
+  byId("next-deadlines").replaceChildren(timeline(upcoming.slice(0, 4), true));
+}
+
+function renderSchedule() {
+  const filter = byId("schedule-kind").value;
+  byId("schedule-list").replaceChildren(timeline(dates().filter((item) => !filter || item.fact.kind === filter), false));
+}
+
+function renderSources() {
+  const candidates = data.catalog.candidates.map((candidate) => {
+    const card = element("article", null, "candidate");
+    const links = element("div", null, "candidate-links");
+    links.append(link("主办方展期", candidate.official), link("发现来源", candidate.lead));
+    card.append(element("h3", candidate.name), element("p", candidate.date + " · " + candidate.place, "candidate-date"), element("p", candidate.fit), links);
+    return card;
+  });
+  byId("candidate-list").replaceChildren(...candidates);
+  const groups = data.catalog.groups.map((group) => {
+    const section = element("section", null, "source-group");
+    const list = element("ul");
+    for (const site of group.sites) {
+      const item = element("li");
+      item.append(link(site.name, site.url));
+      if (site.tracked) item.append(element("span", "部分展会已接入", "pill live"));
+      item.append(element("p", site.role));
+      if (site.topic) {
+        const topic = link("照明展会目录", site.topic);
+        topic.classList.add("sources-extra");
+        item.append(topic);
+      }
+      list.append(item);
+    }
+    section.append(element("h3", group.name), list);
+    return section;
+  });
+  byId("source-count").textContent = "来自公司常用清单的 " + data.catalog.groups.reduce((total, group) => total + group.sites.length, 0) + " 个网站";
+  byId("source-groups").replaceChildren(...groups);
+  const sources = new Map();
+  for (const fair of data.report.fairs) {
+    for (const fact of fair.facts) sources.set(fact.url.split("#")[0], fact.issuer);
+  }
+  byId("tracked-list").replaceChildren(...Array.from(sources, ([url, issuer]) => {
+    const item = element("li");
+    item.append(link(issuer, url));
+    return item;
+  }));
+  const methods = element("ul");
+  for (const explanation of data.report.method) {
+    const item = element("li");
+    appendTextWithLinks(item, explanation);
+    methods.append(item);
+  }
+  byId("methods").replaceChildren(methods);
+}
+
+function render() {
+  const region = byId("region");
+  const previousRegion = region.value;
+  region.replaceChildren(new Option("所有地区", ""), ...Array.from(
+    new Set(data.report.fairs.map((fair) => fair.region)), (name) => new Option(name, name)
+  ));
+  if (Array.from(region.options).some((option) => option.value === previousRegion)) region.value = previousRegion;
+  renderSummary();
+  renderFairs();
+  renderSchedule();
+  renderSources();
+  const liveCount = data.report.fairs.flatMap((fair) => fair.facts).filter((fact) => fact.status === "本次抓取").length;
+  byId("report-status").textContent = data.report.online
+    ? "联网核对 " + data.report.date + " · 当次核对 " + liveCount + " 项"
+    : "资料快照 " + data.report.snapshot_date + " · 截止状态按 " + data.report.date + " 计算";
+}
+
+function showView(view) {
+  for (const id of Object.keys(titles)) byId(id).hidden = id !== view;
+  for (const tab of document.querySelectorAll("nav button[data-view]")) {
+    if (tab.dataset.view === view) tab.setAttribute("aria-current", "page");
+    else tab.removeAttribute("aria-current");
+  }
+  byId("view-title").textContent = titles[view];
+  byId("view-title").focus();
+  window.scrollTo({top: 0});
+}
+
+function notify(message) {
+  byId("notice").textContent = message;
+  byId("notice").hidden = false;
+}
+
+for (const button of document.querySelectorAll("button[data-view]")) {
+  button.addEventListener("click", () => showView(button.dataset.view));
+}
+byId("search").addEventListener("input", renderFairs);
+byId("region").addEventListener("change", renderFairs);
+byId("registration").addEventListener("change", renderFairs);
+byId("schedule-kind").addEventListener("change", renderSchedule);
+byId("export-button").addEventListener("click", () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data.report, null, 2)], {type: "application/json"}));
+  const download = element("a");
+  download.href = url;
+  download.download = "展会跟踪-" + data.report.date + ".json";
+  document.body.append(download);
+  download.click();
+  download.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+byId("refresh-button").hidden = !data.serverEnabled;
+if (!data.serverEnabled) byId("workspace-mode").textContent = "资料快照";
+byId("refresh-button").addEventListener("click", async () => {
+  const button = byId("refresh-button");
+  button.disabled = true;
+  notify("正在核对已配置的公开来源。");
+  try {
+    const response = await fetch("/api/refresh", {method: "POST", headers: {"X-Fair-Platform": "refresh"}});
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "暂时无法联网刷新");
+    data = {...result, serverEnabled: true};
+    render();
+    const facts = data.report.fairs.flatMap((fair) => fair.facts);
+    const live = facts.filter((fact) => fact.status === "本次抓取").length;
+    const pending = facts.length - live;
+    notify(pending ? "核对完成，共 " + live + " 项。另有 " + pending + " 项待复核，详情保留已核对快照。" : "核对完成，共 " + live + " 项。");
+  } catch (error) {
+    notify("刷新失败，已保留当前内容。" + error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+render();
+</script>
+</body>
+</html>
