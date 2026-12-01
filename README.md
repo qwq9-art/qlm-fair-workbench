@@ -4,6 +4,8 @@
 
 ## 展会工作台
 
+[在线工作台](https://qwq9-art.github.io/qlm-fair-workbench/) 的「报名结果」列支持手动选择未报名、已报名或报名成功。结果保存在当前浏览器，并随网页导出的 JSON 一起导出。
+
 在项目目录运行 `python .\fair_platform.py`，再打开 [本地工作台](http://127.0.0.1:8765/)。网页可以搜索和筛选展会、查看时间安排、打开逐项依据和导出 JSON。启动后先展示核对快照。点击「联网刷新」会用原采集器核对配置中的 12 个来源，联网读取 PDF 仍需 pypdf。
 
 运行 `python .\fair_platform.py --export .\展会工作台.html` 可生成离线工作台，再用浏览器打开《展会工作台.html》。

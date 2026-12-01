@@ -4,6 +4,9 @@ const byId = (id) => document.getElementById(id);
 let data = JSON.parse(byId("initial-data").textContent);
 const titles = {dashboard: "展会总览", calendar: "时间安排", library: "来源库"};
 const registrationLabels = {open: "未到截止日", closed: "已过截止日", unknown: "截止待确认"};
+const applicationLabels = {unregistered: "未报名", submitted: "已报名", accepted: "报名成功"};
+const applicationKeyPrefix = "qlm-fair-workbench:application:";
+const applicationNote = "报名结果由人工填写，保存在当前浏览器。";
 
 if (!data.serverEnabled) {
   const todayChina = new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
@@ -46,6 +49,40 @@ function stateOf(fair) {
   const registration = fair.facts.find((fact) => fact.registration);
   if (!registration?.value) return "unknown";
   return registration.value >= data.report.date ? "open" : "closed";
+}
+
+function applicationKey(fair) {
+  return applicationKeyPrefix + (fair.id || fair.name);
+}
+
+function applicationResult(fair) {
+  try {
+    const stored = localStorage.getItem(applicationKey(fair));
+    if (Object.hasOwn(applicationLabels, stored)) return stored;
+  } catch {
+    // Browser privacy settings may disable local storage.
+  }
+  return "unregistered";
+}
+
+function applicationSelect(fair) {
+  const select = element("select", null, "application-select");
+  const status = applicationResult(fair);
+  select.setAttribute("aria-label", fair.name + "的报名结果");
+  select.replaceChildren(...Object.entries(applicationLabels).map(([value, label]) => new Option(label, value)));
+  select.value = status;
+  select.dataset.result = status;
+  select.addEventListener("change", () => {
+    try {
+      localStorage.setItem(applicationKey(fair), select.value);
+      select.dataset.result = select.value;
+      byId("application-note").textContent = applicationNote;
+    } catch {
+      select.value = select.dataset.result;
+      byId("application-note").textContent = "浏览器未能保存报名结果。请检查是否允许保存网站数据。";
+    }
+  });
+  return select;
 }
 
 function openDetail(fair) {
@@ -128,7 +165,11 @@ function renderFairs() {
     const tag = element("td");
     const state = stateOf(fair);
     tag.append(element("span", registrationLabels[state], "pill " + state));
-    row.append(name, date, tag);
+    const result = element("td", null, "application-cell");
+    const mobileLabel = element("span", "报名结果", "application-mobile-label");
+    mobileLabel.setAttribute("aria-hidden", "true");
+    result.append(mobileLabel, applicationSelect(fair));
+    row.append(name, date, tag, result);
     return row;
   });
   byId("result-count").textContent = "显示 " + fairs.length + " 场，共 " + data.report.fairs.length + " 场";
@@ -251,8 +292,18 @@ byId("search").addEventListener("input", renderFairs);
 byId("region").addEventListener("change", renderFairs);
 byId("registration").addEventListener("change", renderFairs);
 byId("schedule-kind").addEventListener("change", renderSchedule);
+window.addEventListener("storage", (event) => {
+  if (event.key === null || event.key.startsWith(applicationKeyPrefix)) renderFairs();
+});
 byId("export-button").addEventListener("click", () => {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(data.report, null, 2)], {type: "application/json"}));
+  const report = {
+    ...data.report,
+    fairs: data.report.fairs.map((fair) => ({
+      ...fair,
+      application_result: applicationLabels[applicationResult(fair)],
+    })),
+  };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], {type: "application/json"}));
   const download = element("a");
   download.href = url;
   download.download = "展会跟踪-" + data.report.date + ".json";

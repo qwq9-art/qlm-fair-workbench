@@ -76,6 +76,7 @@ th { font-weight: 650; color: var(--muted); background: #f5f7fc; }
 th, td { padding: 10px 10px; border-bottom: 1px solid #e9edf5; }
 th:first-child, td:first-child { padding-left: 18px; }
 th:last-child, td:last-child { padding-right: 18px; }
+.fair-panel th:nth-last-child(-n + 2) { white-space: nowrap; }
 tr:last-child td { border-bottom: 0; }
 td small { display: block; color: var(--muted); font-size: .82rem; }
 .fair-link { font-size: 14px; line-height: 1.46; }
@@ -85,6 +86,11 @@ td small { display: block; color: var(--muted); font-size: .82rem; }
 .pill.closed { color: #8d3737; background: #fbeeee; }
 .pill.unknown { color: #765414; background: #fff4d8; }
 .pill.live { color: #2649a5; background: #edf2ff; }
+.application-select { min-width: 6.2rem; padding-top: 5px; padding-bottom: 5px; }
+.application-select[data-result="submitted"] { color: #2649a5; background-color: #edf2ff; }
+.application-select[data-result="accepted"] { color: #12614b; background-color: #e5f6ee; }
+.application-note { padding: 9px 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.application-mobile-label { display: none; }
 .timeline { padding: 0 18px; }
 .timeline-item { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; padding: 12px 0; align-items: start; border-top: 1px solid var(--line); }
 .timeline-item:last-child { padding-bottom: 15px; }
@@ -149,8 +155,10 @@ dialog::backdrop { background: #101b38a0; }
   .fair-panel tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 9px; padding: 12px 18px; border-top: 1px solid var(--line); align-items: start; }
   .fair-panel td { padding: 0; border: 0; }
   .fair-panel td:first-child { grid-column: 1 / -1; }
+  .fair-panel .date-range { grid-column: 1 / -1; white-space: normal; }
+  .application-cell { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+  .application-mobile-label { display: inline; color: var(--muted); font-size: 13px; }
   .fair-panel td:last-child { justify-self: end; }
-  .fair-panel .date-range { white-space: normal; }
 }
 @media (max-width: 400px) {
   .topbar { flex-wrap: wrap; gap: 9px; }
