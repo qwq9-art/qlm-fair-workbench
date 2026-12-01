@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-01T09:10:44+00:00",
+  "sources": [
+    {
+      "id": "gile-apply",
+      "name": "光亚展线上展览平台",
+      "url": "https://wap.alighting.cn/zhanlan/apply.html",
+      "status": "baseline",
+      "digest": "f5a9e6baf0547d68d9c8d7661e168d6d",
+      "changed_at": null
+    },
+    {
+      "id": "gile-guide",
+      "name": "光亚展线上展览平台 · 参展商须知",
+      "url": "https://wap.alighting.cn/zhanlan/guides.html",
+      "status": "baseline",
+      "digest": "bb546390c082a7cc837c5bf6bf319d65",
+      "changed_at": null
+    },
+    {
+      "id": "sz-notice",
+      "name": "深圳市商务局 · 组展通知",
+      "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/post_13060859.html",
+      "status": "unavailable",
+      "digest": null,
+      "changed_at": null
+    },
+    {
+      "id": "hk-spring-apply",
+      "name": "香港贸发局 · 春季灯饰展报名公告",
+      "url": "https://hklightingfairse.hktdc.com/fairapplication/discount_en.html",
+      "status": "baseline",
+      "digest": "77174758ff9b514bbee5325bf426bc4e",
+      "changed_at": null
+    },
+    {
+      "id": "hk-smart-apply",
+      "name": "香港贸发局 · 智慧照明博览报名公告",
+      "url": "https://smartlightingexpo.hktdc.com/fairapplication/discount_en.html",
+      "status": "baseline",
+      "digest": "add9d6f4ddc6cc7b1fb12d2ecc042d5a",
+      "changed_at": null
+    },
+    {
+      "id": "frankfurt",
+      "name": "法兰克福展览 · Light + Building",
+      "url": "https://light-building.messefrankfurt.com/frankfurt/en/planning-preparation/exhibitors.html",
+      "status": "baseline",
+      "digest": "607aee63ea8caa6136d26ac2facd24b7",
+      "changed_at": null
+    }
+  ]
+}
