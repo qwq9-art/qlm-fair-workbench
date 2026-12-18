@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-17T02:03:24+00:00",
+  "checked_at": "2026-12-18T02:04:48+00:00",
   "sources": [
     {
       "id": "gile-apply",
@@ -45,9 +45,9 @@
       "id": "frankfurt",
       "name": "法兰克福展览 · Light + Building",
       "url": "https://light-building.messefrankfurt.com/frankfurt/en/planning-preparation/exhibitors.html",
-      "status": "unchanged",
-      "digest": "607aee63ea8caa6136d26ac2facd24b7",
-      "changed_at": null
+      "status": "changed",
+      "digest": "ab1edf6575b2693e965faa6ed7bfc8b0",
+      "changed_at": "2026-12-18T02:04:48+00:00"
     }
   ]
 }
