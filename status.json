@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-19T02:03:15+00:00",
+  "checked_at": "2026-12-20T01:57:18+00:00",
   "sources": [
     {
       "id": "gile-apply",
@@ -29,7 +29,7 @@
       "id": "hk-spring-apply",
       "name": "香港贸发局 · 春季灯饰展报名公告",
       "url": "https://hklightingfairse.hktdc.com/fairapplication/discount_en.html",
-      "status": "unavailable",
+      "status": "unchanged",
       "digest": "77174758ff9b514bbee5325bf426bc4e",
       "changed_at": null
     },
@@ -37,7 +37,7 @@
       "id": "hk-smart-apply",
       "name": "香港贸发局 · 智慧照明博览报名公告",
       "url": "https://smartlightingexpo.hktdc.com/fairapplication/discount_en.html",
-      "status": "unavailable",
+      "status": "unchanged",
       "digest": "add9d6f4ddc6cc7b1fb12d2ecc042d5a",
       "changed_at": null
     },
